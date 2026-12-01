@@ -34,6 +34,12 @@
             .reduce(function (m, n) { return n.d > m ? n.d : m; }, L.dl);
     }
 
+    // Closed once its last thing to hand in has passed, unless an open
+    // to-do (say, extra material a funder asked for) is still waiting.
+    function isClosed(L, today) {
+        return lastDue(L) < today && !(L.steps || []).some(function (st) { return st.open; });
+    }
+
     // Calendar days, so a DST change never moves a date off midnight.
     function addDays(date, n) {
         return new Date(date.getFullYear(), date.getMonth(), date.getDate() + n);
@@ -56,6 +62,9 @@
     // (registration steps are typed "cr"). They only matter for rows someone
     // here is on; dates to hand something in always do.
     var RESULTS = { notif: 1, cr: 1 };
+    // Dates to hand something in. Once a row is marked `status: "submitted"`
+    // these are done, unless a step is still open (a fix the funder asked for).
+    var HAND_IN = { internal: 1, loi: 1, abs: 1, dl: 1 };
 
     // Every milestone from today through the window's last day (a deadline
     // due today is still open), with the group and lane it belongs to.
@@ -67,8 +76,10 @@
             g.lanes.forEach(function (L) {
                 if (!L.dl) { return; }
                 var skipResults = ours ? !ours(L) : false;
+                var handedIn = L.status === "submitted";
                 nodesOf(L).forEach(function (n) {
                     if (skipResults && RESULTS[n.type]) { return; }
+                    if (handedIn && HAND_IN[n.type] && !n.open) { return; }
                     if (n.d >= today && n.d <= end) {
                         out.push({ d: n.d, type: n.type, label: n.label, group: g, lane: L });
                     }
@@ -96,6 +107,35 @@
         return out.sort(function (a, b) { return a.d - b.d; });
     }
 
+    // The grants on the chart in three lists: in progress (deadline still
+    // ahead), submitted and waiting (deadline passed, or marked `status:
+    // "submitted"`), and planned (marked
+    // `status: "planned"` in the data: not started yet). Each comes with the
+    // next date ahead and any overdue to-dos. Grants with an overdue to-do
+    // come first, then by next date; one with nothing ahead goes last.
+    function grantBoard(groups, today) {
+        var out = { progress: [], waiting: [], planned: [] };
+        groups.forEach(function (g) {
+            g.lanes.forEach(function (L) {
+                if (L.kind !== "grant" || !L.dl) { return; }
+                var handedIn = L.status === "submitted";
+                var next = nodesOf(L).filter(function (n) {
+                    return n.d >= today && !(handedIn && HAND_IN[n.type] && !n.open);
+                })[0] || null;
+                var late = (L.steps || []).filter(function (st) { return st.open && st.d < today; });
+                var where = L.status === "planned" ? "planned"
+                          : L.status === "submitted" || L.dl < today ? "waiting" : "progress";
+                out[where].push({ group: g, lane: L, next: next, late: late });
+            });
+        });
+        function when(x) { return x.next ? x.next.d.getTime() : Infinity; }
+        function order(a, b) { return (b.late.length > 0) - (a.late.length > 0) || when(a) - when(b); }
+        out.progress.sort(order);
+        out.waiting.sort(order);
+        out.planned.sort(order);
+        return out;
+    }
+
     function isoDate(iso) { return iso ? new Date(iso + "T00:00:00") : null; }
 
     // Assignments whose deadline has passed (before today) and that nobody
@@ -118,8 +158,8 @@
     }
 
     var D = {
-        NODE_ORDER: NODE_ORDER, nodesOf: nodesOf, lastDue: lastDue, addDays: addDays, relDays: relDays,
-        upcoming: upcoming, overdue: overdue, closeOut: closeOut
+        NODE_ORDER: NODE_ORDER, nodesOf: nodesOf, lastDue: lastDue, isClosed: isClosed, addDays: addDays, relDays: relDays,
+        upcoming: upcoming, overdue: overdue, grantBoard: grantBoard, closeOut: closeOut
     };
     if (typeof module === "object" && module.exports) { module.exports = D; } else { root.UXIDDeadlines = D; }
 })(typeof window !== "undefined" ? window : globalThis);

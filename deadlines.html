@@ -26,7 +26,7 @@
         } catch (e) {}
     </script>
 
-    <meta name="description" content="Submission deadlines the UXID Lab at Ontario Tech University is tracking: CHI, DIS, MobileHCI, IMWUT, EuroVis, PacificVis, IEEE VR, IUI, IEEE BigData, and the NFRF-E, SSHRC Knowledge Synthesis and SSHRC Destination Horizon grants, the CSA Explore Research Program, and the Sony and Amazon research awards.">
+    <meta name="description" content="Submission deadlines the UXID Lab at Ontario Tech University is tracking: CHI, DIS, MobileHCI, IMWUT, IEEE TVCG, EuroVis, IUI and IEEE BigData, the lab&rsquo;s research grants by stage, and its ethics approvals.">
     <title>Deadlines | UXID Lab</title>
     <link rel="canonical" href="https://uxid.ca/deadlines.html">
     <meta name="theme-color" content="#1D3557">
@@ -386,6 +386,31 @@ td .as-tag + .as-tag { margin-left: 3px; }
 .needs__btn:hover { border-color: var(--accent); }
 .needs__btn--yes { background: var(--accent); border-color: var(--accent); color: #1F2937; }
 .needs__undo { font-size: 0.86rem; color: var(--ink-muted); margin-top: 8px; }
+/* ---------- Grants board ---------- */
+.grants {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 12px 16px 14px; margin-bottom: 18px;
+}
+.grants h2 { font-family: var(--font-display); font-size: 1.3rem; color: var(--accent); margin-bottom: 2px; }
+.grants h3 {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--ink-muted); margin: 8px 0 6px;
+}
+.grants h3 span { color: var(--ink-dim); }
+.grants__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.grants__col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.gcard {
+    background: var(--surface-2); border: 1px solid var(--line); border-left: 3px solid var(--c-grant);
+    border-radius: 6px; padding: 8px 10px; font-size: 0.84rem; line-height: 1.4;
+}
+.gcard--waiting { border-left-color: var(--c-out); }
+.gcard--planned { border-left-style: dashed; border-left-color: var(--c-int); }
+.gcard .gcard__t { color: var(--ink); font-weight: 700; }
+.gcard .pill { margin-left: 4px; vertical-align: 1px; }
+.gcard p { margin: 3px 0 0; color: var(--ink-muted); }
+.gcard p b { color: var(--ink); font-weight: 600; }
+.gcard .gcard__late { color: var(--c-late); font-weight: 600; }
+@media (max-width: 900px) { .grants__cols { grid-template-columns: 1fr; } }
 .lane--flash { background: rgba(244,208,63,0.10); box-shadow: inset 3px 0 0 var(--accent); }
 .lane--flash .lane__label { background: #3A3A2A; }
 
@@ -567,6 +592,16 @@ html.unlocked #lock { display: none; }
         <div id="needsNext"></div>
     </section>
 
+    <!-- Every grant on the chart by stage. Filled by drawGrants(). -->
+    <section class="grants" id="grants" aria-labelledby="grantsH">
+        <h2 id="grantsH">Grants</h2>
+        <div class="grants__cols">
+            <div class="grants__col"><h3>In progress <span id="grProgressN"></span></h3><ul id="grProgress"></ul></div>
+            <div class="grants__col"><h3>Submitted, waiting <span id="grWaitingN"></span></h3><ul id="grWaiting"></ul></div>
+            <div class="grants__col"><h3>Planned, not started <span id="grPlannedN"></span></h3><ul id="grPlanned"></ul></div>
+        </div>
+    </section>
+
     <div class="bar-controls">
         <div class="filters" role="group" aria-label="Filter lanes">
             <button type="button" data-f="all" aria-pressed="true">All tracks</button>
@@ -619,7 +654,7 @@ html.unlocked #lock { display: none; }
 
     <div class="note">
         <p>
-            <strong>Dates checked 14 November 2026.</strong> Anything tagged
+            <strong>Dates checked 25 November 2026.</strong> Anything tagged
             <span class="pill pill--proj">projected</span> comes from the previous cycle
             because the 2027 call is not published yet &mdash; confirm on the venue site
             before planning around it.
@@ -649,24 +684,31 @@ html.unlocked #lock { display: none; }
             the 2027 call yet, so it is not on the chart.
         </p>
         <p>
-            EuroVis 2027 has published dates for full papers, STARs, short papers and workshop
-            proposals. Its panels, tutorials, posters and demos calls are not out yet (their pages
-            are still empty), so those rows repeat EuroVis 2026 dates and have no notification yet. EuroVis 2026 also ran an Education Papers track (12&nbsp;January), but
-            it is not in the 2027 call yet, so it is not on the chart.
+            From EuroVis 2027 the chart keeps the two tracks the lab is targeting, STARs and short
+            papers. The paper first planned for EuroVis full papers went to IEEE TVCG instead; TVCG
+            takes submissions at any time and publishes no review dates, so its first decision is an
+            estimate from the IEEE Computer Society&rsquo;s review schedule (about 6&ndash;9 weeks).
         </p>
         <p>
             The Destination Horizon comprehensive and administrative reviews, and the Knowledge
-            Synthesis Grant administrative review (19&nbsp;November) and final hand-off
-            (1&nbsp;December), are Ontario Tech internal deadlines set by the research office, ahead of
+            Synthesis Grant administrative review (19&nbsp;November) and final hand-off (the application
+            in Convergence by 9&nbsp;am on 3&nbsp;December, so the research office can check it and
+            forward it to SSHRC), are Ontario Tech internal deadlines set by the research office, ahead of
             SSHRC&rsquo;s own deadlines (22&nbsp;January and 3&nbsp;December). Both applications go
             through the Convergence Portal, and every project director and co-applicant needs a
             tri-agency CV. The CSA Explore application goes to the research office for a mandatory
-            administrative review, with the RGA form signed by the Dean, by 17&nbsp;November, ahead of
-            CSA&rsquo;s 1&nbsp;December deadline. Most funders give only a month for results, so the chart puts those
+            administrative review, with the RGA form signed by the Dean (due 17&nbsp;November, extended
+            to 20&nbsp;November), ahead of CSA&rsquo;s deadline of 1&nbsp;December at 11:59&nbsp;pm Eastern. Most funders give only a month for results, so the chart puts those
             marks at the end of that month: NFRF-E by 31&nbsp;March 2027, both SSHRC grants and CSA Explore in
             March 2027, Sony &ldquo;around March 2027&rdquo;, and Amazon in February 2027 (its
             decision letters go out about three months after the 11&nbsp;November deadline). Destination Horizon grants are chosen by random
             selection among eligible applications, not by peer review.
+        </p>
+        <p>
+            The Grants board sorts every grant on the chart by stage: in progress while its deadline
+            is ahead, submitted and waiting once it has passed, and planned for grants not started yet.
+            The planned ones come from Ali&rsquo;s own list, and dates tagged
+            <span class="pill pill--proj">projected</span> repeat last year&rsquo;s until the new call is out.
         </p>
         <p>
             Ethics approvals come from the lab&rsquo;s REB folders, one row per study. Recruitment cannot
@@ -741,7 +783,7 @@ html.unlocked #lock { display: none; }
 </script>
 
 <script src="assignments.js?v=2026-11-24a"></script>
-<script src="deadlines.js?v=2026-11-24c"></script>
+<script src="deadlines.js?v=2026-11-25c"></script>
 <script>
 (function () {
     "use strict";
@@ -812,7 +854,7 @@ html.unlocked #lock { display: none; }
             meta: "2026 competition, January cycle · up to $15,000 for one year · results Mar 2027",
             url: "https://sshrc-crsh.canada.ca/en/funding/opportunities/destination-horizon-grants/2026/competition.aspx",
             lanes: [
-                { track: "Application", sub: "8:00 pm ET · random selection", kind: "grant", dl: d(2027, 1, 22),
+                { track: "Application", sub: "8:00 pm ET · random selection · submitted", kind: "grant", status: "submitted", dl: d(2027, 1, 22),
                   notif: d(2027, 3, 31), notifLabel: "Results (end of the January cycle, March; no set day)",
                   steps: [{ d: d(2026, 12, 21), type: "internal", label: "Comprehensive review (Ontario Tech)" },
                           { d: d(2027, 1, 8), type: "internal", label: "Administrative review (Ontario Tech)" }] }
@@ -823,10 +865,10 @@ html.unlocked #lock { display: none; }
             meta: "December 2026 competition, with NordForsk · $10k–$40k (Stream 1) or up to $78k (Stream 2) for one year · results Mar 2027",
             url: "https://sshrc-crsh.canada.ca/en/funding/opportunities/knowledge-synthesis-grants/2026/ksg-changing-nature-security-and-conflict.aspx",
             lanes: [
-                { track: "Application", sub: "8:00 pm ET", kind: "grant", dl: d(2026, 12, 3),
+                { track: "Application", sub: "8:00 pm ET · submitted", kind: "grant", status: "submitted", dl: d(2026, 12, 3),
                   notif: d(2027, 3, 31), notifLabel: "Results (March, no set day)",
                   steps: [{ d: d(2026, 11, 19), type: "internal", label: "Administrative review (Ontario Tech): PDF from Convergence + signed RGA" },
-                          { d: d(2026, 12, 1), type: "internal", label: "Final to Ontario Tech" }] }
+                          { d: d(2026, 12, 3), type: "internal", label: "In Convergence by 9:00 am (Ontario Tech forwards it to SSHRC)" }] }
             ]
         },
         {
@@ -834,20 +876,19 @@ html.unlocked #lock { display: none; }
             meta: "CSA Group · up to $150,000 over two years ($75,000 a year max) · notice of award Mar 2027 · research starts April 2027",
             url: "https://www.csastandards.org/csa-research-centre/csa-explore-research-program",
             lanes: [
-                { track: "Application", sub: "11:59 pm PT (CSA writes \u201cPCT\u201d) · CSA online portal", kind: "grant", dl: d(2026, 12, 1),
+                { track: "Application", sub: "11:59 pm ET · CSA online portal", kind: "grant", dl: d(2026, 12, 1),
                   notif: d(2027, 3, 31), notifLabel: "Notice of award (March; no set day)",
-                  steps: [{ d: d(2026, 11, 17), type: "internal", label: "Mandatory administrative review (Ontario Tech): application + RGA signed by the Dean" }] }
+                  steps: [{ d: d(2026, 11, 20), type: "internal", label: "Administrative review (Ontario Tech, extended from 17 Nov): application + RGA signed by the Dean" }] }
             ]
         },
         {
             venue: "Sony Research Award Program 2026 — North America",
-            meta: "industry grant · two proposals · winners notified around March 2027",
+            meta: "industry grant · winners notified around March 2027",
             url: "https://www.sony.com/en/SonyInfo/research-award-program/",
             lanes: [
                 { track: "Wrist-to-World", sub: "Focused Research Award · up to US$150k · submitted 15 Sep", kind: "grant",
-                  dl: d(2026, 9, 15), notif: d(2027, 3, 31), notifLabel: "Winners notified (around March; no set day)" },
-                { track: "Checkpoint", sub: "Faculty Innovation Award · up to US$100k · submitted 15 Sep", kind: "grant",
-                  dl: d(2026, 9, 15), notif: d(2027, 3, 31), notifLabel: "Winners notified (around March; no set day)" }
+                  dl: d(2026, 9, 15), notif: d(2027, 3, 31), notifLabel: "Winners notified (around March; no set day)",
+                  steps: [{ d: d(2026, 11, 17), type: "revision", label: "Additional assessment for Sony: answers to the reviewers' questions + a brief research plan (as soon as possible)", open: true }] }
             ]
         },
         {
@@ -857,6 +898,64 @@ html.unlocked #lock { display: none; }
             lanes: [
                 { track: "Proposal", sub: "11:59 pm PT · extended from 4 Nov", kind: "grant", dl: d(2026, 11, 11),
                   notif: d(2027, 2, 28), notifLabel: "Decision letters (February; about three months after the deadline)" }
+            ]
+        },
+        // Grants Ali plans to apply for and has not started (status "planned"),
+        // from his DeadLine calendar. They show on the Grants board as planned.
+        {
+            venue: "SSHRC Partnership Engage Grant",
+            meta: "$10k–$50k for one year · needs one arm's-length partner organization and its letter · Ontario Tech internal date TBD",
+            url: "https://sshrc-crsh.canada.ca/en/funding/opportunities/partnership-engage-grants.aspx",
+            lanes: [
+                { track: "Application", sub: "8:00 pm ET · only if a partner is ready, else the round around 15 Mar", kind: "grant",
+                  status: "planned", dl: d(2026, 12, 15) }
+            ]
+        },
+        {
+            venue: "Faculty Mobility for Partnership Building Program — Global Affairs Canada",
+            meta: "2027–2028 · up to $10,000 · needs a host invitation letter · Ontario Tech submits it, so its internal deadline is earlier (ask International)",
+            url: "https://www.educanada.ca/scholarships-bourses/can/institutions/elap_faculty-pfla_professeurs.aspx?lang=eng",
+            lanes: [
+                { track: "Application", sub: "Ontario Tech's deadline to Global Affairs · 11:59 pm ET", kind: "grant",
+                  status: "planned", dl: d(2027, 1, 6) }
+            ]
+        },
+        {
+            venue: "Ontario Tech SSHRC Small Grant (Explore)",
+            meta: "internal · up to $10,000 · a pilot for the Insight Development Grant · 2027 call not posted yet",
+            url: "https://research.ontariotechu.ca/faculty/funding/internal-sshrc-sg-program.php",
+            lanes: [
+                { track: "Application", sub: "5:00 pm · last year's date", kind: "grant", status: "planned", proj: true,
+                  dl: d(2027, 1, 19) }
+            ]
+        },
+        {
+            venue: "SSHRC Insight Development Grant",
+            meta: "February 2027 competition · $10k–$100k for one or two years · results June 2027 · Ontario Tech internal review usually 2–4 weeks earlier",
+            url: "https://sshrc-crsh.canada.ca/en/funding/opportunities/insight-development-grants/2027/competition.aspx",
+            lanes: [
+                { track: "Application", sub: "8:00 pm ET", kind: "grant", status: "planned", dl: d(2027, 2, 2),
+                  notif: d(2027, 6, 30), notifLabel: "Results (June; no set day)" }
+            ]
+        },
+        {
+            venue: "AMD AI & HPC Cluster — compute allocation",
+            meta: "AMD University Program · proposals 16 Nov – 15 Feb · decision 15 Mar · node-hours from 1 Apr 2027",
+            url: "https://www.amd.com/en/corporate/university-program/ai-hpc-cluster.html",
+            lanes: [
+                { track: "Proposal", sub: "15 Feb is Family Day", kind: "grant", status: "planned", dl: d(2027, 2, 15),
+                  notif: d(2027, 3, 15), notifLabel: "Decision",
+                  steps: [{ d: d(2027, 2, 12), type: "internal", label: "Lab target: submit on Friday" }] }
+            ]
+        },
+        {
+            venue: "Ontario Early Researcher Award — Round 21",
+            meta: "Ontario · needs a $50,000 institutional cash match · Ministry deadline around late November 2027",
+            url: "https://research.ontariotechu.ca/faculty/funding/funding-bulletin.php",
+            lanes: [
+                { track: "Notice of intent", sub: "Ontario Tech internal · estimated from Round 20", kind: "grant", status: "planned", proj: true,
+                  dl: d(2027, 5, 24), dlLabel: "Internal notice of intent (missing it means missing the round)",
+                  steps: [{ d: d(2027, 3, 1), type: "internal", label: "Line up 3 referees (2 at arm's length) and confirm the $50,000 match" }] }
             ]
         },
         {
@@ -901,26 +1000,6 @@ html.unlocked #lock { display: none; }
             ]
         },
         {
-            venue: "PacificVis 2027",
-            meta: "Busan, South Korea · 19–22 Apr 2027",
-            url: "https://pacificvis2027.github.io/contribute/common-call-for-papers/",
-            conf: [d(2027, 4, 19), d(2027, 4, 22)],
-            lanes: [
-                { track: "TVCG journal papers", sub: "two review rounds", kind: "paper", dl: d(2026, 9, 8),
-                  abs: d(2026, 9, 1), notif: d(2026, 10, 27), notifLabel: "First-round notification", cr: d(2027, 1, 5),
-                  steps: [{ d: d(2026, 11, 17), type: "revision", label: "Revision due (second round)" },
-                          { d: d(2026, 12, 15), type: "notif", label: "Final notification" }] },
-                { track: "Conference papers", sub: "two review rounds", kind: "paper", dl: d(2026, 11, 9),
-                  abs: d(2026, 11, 2), notif: d(2026, 12, 16), notifLabel: "First-round notification", cr: d(2027, 2, 8),
-                  steps: [{ d: d(2027, 1, 11), type: "revision", label: "Revision due (second round)" },
-                          { d: d(2027, 1, 25), type: "notif", label: "Final notification" }] },
-                { track: "VisNotes (short)", sub: "", kind: "short", dl: d(2027, 1, 4),
-                  notif: d(2027, 2, 4), cr: d(2027, 2, 18) },
-                { track: "Posters", sub: "poster summary", kind: "short", dl: d(2027, 2, 19),
-                  notif: d(2027, 3, 12), cr: d(2027, 3, 21) }
-            ]
-        },
-        {
             venue: "IUI 2027",
             meta: "Helsinki, Finland · 8–11 Feb 2027",
             url: "https://iui.acm.org/2027/call-for-posters-demos/",
@@ -931,17 +1010,22 @@ html.unlocked #lock { display: none; }
             ]
         },
         {
+            // Farnaz's paper, first planned for EuroVis 2027 full papers, went to TVCG instead.
+            venue: "IEEE TVCG — journal, submissions any time",
+            meta: "IEEE Transactions on Visualization and Computer Graphics · regular papers · reviewed in rounds by an associate editor; no fixed dates",
+            url: "https://www.computer.org/csdl/journal/tg",
+            lanes: [
+                { track: "Regular paper", sub: "Farnaz's paper (first author) · submitted 30 Nov", kind: "paper", status: "submitted",
+                  people: ["Farnaz"], dl: d(2026, 11, 30), dlLabel: "Submitted",
+                  notif: d(2027, 2, 1), notifLabel: "First decision, estimated (IEEE Computer Society review schedule: about 6–9 weeks)" }
+            ]
+        },
+        {
             venue: "EuroVis 2027",
             meta: "Stuttgart, Germany · 31 May – 4 Jun 2027",
             url: "https://eurovis27.github.io/web/submissions/all-deadlines/",
             conf: [d(2027, 5, 31), d(2027, 6, 4)],
             lanes: [
-                { track: "Workshop proposals", sub: "closed", kind: "short", dl: d(2026, 10, 12),
-                  notif: d(2026, 11, 2), notifLabel: "Notification (extended from 26 Oct)" },
-                { track: "Full papers", sub: "two review rounds", kind: "paper", dl: d(2026, 12, 2),
-                  abs: d(2026, 11, 23), notif: d(2027, 2, 10), notifLabel: "First-round notification", cr: d(2027, 4, 14),
-                  steps: [{ d: d(2027, 3, 3), type: "revision", label: "Revision due (second round)" },
-                          { d: d(2027, 3, 17), type: "notif", label: "Final notification" }] },
                 { track: "STARs", sub: "two review rounds", kind: "paper", dl: d(2026, 12, 7),
                   abs: d(2026, 11, 30), notif: d(2027, 2, 2), notifLabel: "First-round notification", cr: d(2027, 3, 22),
                   steps: [{ d: d(2027, 2, 22), type: "revision", label: "Revision due (second round)" },
@@ -950,23 +1034,7 @@ html.unlocked #lock { display: none; }
                   notif: d(2027, 4, 1), notifLabel: "Decision", cr: d(2027, 4, 21), crLabel: "Camera-ready (accepted)",
                   steps: [{ d: d(2027, 4, 21), type: "revision", label: "Revision due (conditionally accepted)" },
                           { d: d(2027, 4, 23), type: "notif", label: "Decision on conditional papers" },
-                          { d: d(2027, 4, 29), type: "cr", label: "Camera-ready (conditionally accepted)" }] },
-                { track: "Panels and tutorials", sub: "proposals", kind: "short", dl: d(2027, 2, 25), proj: true },
-                { track: "Posters and demos", sub: "", kind: "short", dl: d(2027, 4, 5), proj: true }
-            ]
-        },
-        {
-            venue: "IEEE VR 2027",
-            meta: "Melbourne, Australia · 27 Feb – 3 Mar 2027 · 23:59:59 AoE",
-            url: "https://ieeevr.org/2027/contribute/posters/",
-            conf: [d(2027, 2, 27), d(2027, 3, 3)],
-            lanes: [
-                { track: "Papers (TVCG + conference)", sub: "two review rounds", kind: "paper",
-                  dl: d(2026, 8, 31), abs: d(2026, 8, 24), notif: d(2026, 11, 30), notifLabel: "First-round notification", cr: d(2027, 1, 12),
-                  steps: [{ d: d(2026, 12, 31), type: "revision", label: "Revision due (second round)" },
-                          { d: d(2027, 1, 7), type: "notif", label: "Final notification" }] },
-                { track: "Posters", sub: "2-page abstract · title due 2 Dec", kind: "short",
-                  dl: d(2026, 12, 7), abs: d(2026, 12, 2), notif: d(2027, 1, 6), cr: d(2027, 1, 12) }
+                          { d: d(2027, 4, 29), type: "cr", label: "Camera-ready (conditionally accepted)" }] }
             ]
         },
         {
@@ -1076,7 +1144,7 @@ html.unlocked #lock { display: none; }
 
     function laneHTML(L, idx) {
         var nodes = nodesOf(L);
-        var past  = lastDue(L) < TODAY;
+        var past  = UXIDDeadlines.isClosed(L, TODAY);   // an open to-do keeps it open
         var color = C[L.kind];
         var as    = L._as || [];
         var sub   = past && !/\bclosed\b/.test(L.sub || "") ? "closed" + (L.sub ? " · " + L.sub : "") : L.sub;
@@ -1330,6 +1398,10 @@ html.unlocked #lock { display: none; }
             try { localStorage.setItem(NEEDS_KEY, String(needsDays)); } catch (x) { /* not remembered */ }
             drawNeeds();
         });
+        document.getElementById("grants").addEventListener("click", function (e) {
+            var b = e.target.closest(".needs__go");
+            if (b) { goToLane(+b.dataset.i); }
+        });
         document.getElementById("needs").addEventListener("click", function (e) {
             var b = e.target.closest("button");
             if (!b || b.closest("#needsWin")) { return; }
@@ -1542,6 +1614,39 @@ html.unlocked #lock { display: none; }
                 : '<p class="needs__empty">Nothing due in the next ' + weeks(needsDays) + (who ? " for this filter" : "") + ".</p>");
     }
 
+    /* ---------- grants board ---------- */
+    // Every grant on the chart by stage (deadlines.js grantBoard): in
+    // progress, submitted and waiting, planned. Each card shows overdue
+    // to-dos, the next date and the deadline; its name jumps to the row.
+    function grantCard(x, where) {
+        var L = x.lane, name = x.group.venue.split(" — ")[0];
+        var track = /^(application|proposal|notice of intent)$/i.test(L.track) ? "" : " · " + L.track;
+        function day(n) { return n.d.toLocaleDateString("en-CA", DAY) + " (" + UXIDDeadlines.relDays(n.d, TODAY) + ")"; }
+        return '<li class="gcard gcard--' + where + '">' +
+            '<button type="button" class="needs__go gcard__t" data-i="' + L._i + '" title="' + esc(x.group.meta || "") + '">' +
+            esc(name + track) + "</button>" +
+            (L.proj ? '<span class="pill pill--proj">projected</span>' : "") +
+            x.late.map(function (st) {
+                var rel = UXIDDeadlines.relDays(st.d, TODAY).replace(" ago", " late").replace("yesterday", "1 day late");
+                return '<p class="gcard__late">Overdue: ' + esc(st.label) + " (" + rel + ")</p>";
+            }).join("") +
+            (x.next ? "<p><b>Next:</b> " + esc(x.next.label) + " · " + day(x.next) + "</p>" : "") +
+            (where === "waiting" ? (L.dl < TODAY ? "<p>Deadline was " : "<p>Submitted · deadline ") + fmt(L.dl) + "</p>"
+                                 : x.next && x.next.type === "dl" ? "" : "<p>Deadline " + fmt(L.dl) + "</p>") +
+            "</li>";
+    }
+
+    function drawGrants() {
+        var board = UXIDDeadlines.grantBoard(GROUPS, TODAY);
+        [["progress", "grProgress"], ["waiting", "grWaiting"], ["planned", "grPlanned"]].forEach(function (c) {
+            var list = board[c[0]];
+            document.getElementById(c[1] + "N").textContent = "(" + list.length + ")";
+            document.getElementById(c[1]).innerHTML = list.length
+                ? list.map(function (x) { return grantCard(x, c[0]); }).join("")
+                : '<li class="needs__empty">None</li>';
+        });
+    }
+
     // Scrolls the chart to a row and marks it for a moment. A track filter
     // that hides the row is reset to All tracks first.
     function goToLane(i) {
@@ -1625,6 +1730,7 @@ html.unlocked #lock { display: none; }
         asBox.hidden = !people.length;
         applyFilters();
         drawNeeds();
+        drawGrants();
 
         /* ---------- table ---------- */
         var flat = laneData.slice().sort(function (a, b) { return a.dl - b.dl; });
@@ -1646,8 +1752,8 @@ html.unlocked #lock { display: none; }
         }
         var nextSeen = false;
         document.getElementById("rows").innerHTML = tableRows.map(function (L) {
-            var past = !!L.dl && (L._nodes ? lastDue(L) : L.dl) < TODAY;
-            var isNext = !past && !!L.dl && !nextSeen;
+            var past = !!L.dl && (L._nodes ? UXIDDeadlines.isClosed(L, TODAY) : L.dl < TODAY);
+            var isNext = !past && !!L.dl && !nextSeen && L.status !== "submitted";
             if (isNext) { nextSeen = true; }
             var pill = past ? '<span class="pill pill--past">closed</span>'
                             : L.kind === "ethics" ? '<span class="pill pill--proj">study plan</span>'   // the student's dates, not a venue's
@@ -1667,13 +1773,13 @@ html.unlocked #lock { display: none; }
         }).join("");
 
         /* ---------- stamp ---------- */
-        var open = flat.filter(function (L) { return L.dl >= TODAY; });
+        var open = flat.filter(function (L) { return L.dl >= TODAY && L.status !== "submitted"; });   // handed in: not open
         document.getElementById("stamp").textContent =
             (open.length
                 ? open.length + " deadlines still open · next up: " + open[0].track + " for " +
                   open[0]._venue.split(" — ")[0] + " on " + fmt(open[0].dl)
                 : "No deadlines on this chart are still open") +
-            " · dates checked 14 November 2026";
+            " · dates checked 25 November 2026";
     }
 
     start();
