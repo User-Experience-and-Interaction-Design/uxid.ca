@@ -783,7 +783,7 @@ html.unlocked #lock { display: none; }
 </script>
 
 <script src="assignments.js?v=2026-11-24a"></script>
-<script src="deadlines.js?v=2026-11-25c"></script>
+<script src="deadlines.js?v=2026-11-30a"></script>
 <script>
 (function () {
     "use strict";
@@ -913,11 +913,15 @@ html.unlocked #lock { display: none; }
         },
         {
             venue: "Faculty Mobility for Partnership Building Program — Global Affairs Canada",
-            meta: "2027–2028 · up to $10,000 · needs a host invitation letter · Ontario Tech submits it, so its internal deadline is earlier (ask International)",
+            meta: "FMPBP 2027–2028 · up to $10,000 for 3–8 weeks of teaching or research in the EU, Latin America or the Caribbean, between 1 Apr 2027 and 31 Mar 2028 · needs a host invitation letter · Ontario Tech nominates up to five",
             url: "https://www.educanada.ca/scholarships-bourses/can/institutions/elap_faculty-pfla_professeurs.aspx?lang=eng",
             lanes: [
-                { track: "Application", sub: "Ontario Tech's deadline to Global Affairs · 11:59 pm ET", kind: "grant",
-                  status: "planned", dl: d(2027, 1, 6) }
+                { track: "Application", sub: "co-applicant · internal application in · Ontario Tech submits by 11:59 pm EST", kind: "grant",
+                  status: "submitted", dl: d(2027, 1, 6), dlLabel: "Ontario Tech submits to Global Affairs (11:59 pm EST)",
+                  notif: d(2027, 3, 31), notifLabel: "Results to institutions (March; no set day)",
+                  steps: [{ d: d(2026, 11, 20), type: "internal", label: "Ontario Tech internal application (International Office form, 11:59 pm EST)" },
+                          { d: d(2026, 12, 11), type: "notif", label: "Ontario Tech tells its nominees (up to five)" },
+                          { d: d(2026, 12, 18), type: "internal", label: "Final processing with the International Office (14–18 Dec)" }] }
             ]
         },
         {
