@@ -126,7 +126,7 @@ h1 { font-family: var(--font-display); font-size: clamp(1.8rem, 1.3rem + 2vw, 2.
 .sw--proj  { background: repeating-linear-gradient(135deg, var(--ink-dim) 0 3px, transparent 3px 6px); border: 1px dashed var(--ink-dim); }
 .sw--after { width: 8px; height: 8px; border-radius: 0; background: none; border: 1.5px solid var(--c-out); transform: rotate(45deg); }
 .sw--cr    { width: 8px; height: 8px; border-radius: 50%; background: none; border: 1.5px solid var(--c-out); }
-.sw--int   { width: 10px; height: 10px; border-radius: 50%; background: none; border: 2.5px solid var(--c-int); }
+.sw--int   { width: 10px; height: 10px; border-radius: 2px; background: var(--c-int); }
 .sw--rev   { width: 11px; height: 11px; border-radius: 50%; background: var(--c-rev); }
 .sw--abs   { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-muted); }
 
@@ -247,7 +247,10 @@ h1 { font-family: var(--font-display); font-size: clamp(1.8rem, 1.3rem + 2vw, 2.
 .nd--dl.nd--proj::after { background: var(--surface); border: 2px dashed currentColor; width: 11px; height: 11px; }
 .nd--abs::after      { width: 8px; height: 8px; background: currentColor; box-shadow: 0 0 0 2px var(--surface); }
 .nd--loi::after      { width: 9px; height: 9px; border: 2px solid currentColor; background: var(--surface); }
-.nd--internal::after { width: 10px; height: 10px; border: 2.5px solid var(--c-int); background: var(--surface); }
+/* Ontario Tech's own deadlines: a solid violet square, unlike every funder mark. */
+/* On top when it shares a day with another mark (the row's tooltip lists both). */
+.nd.nd--internal { z-index: 3; }
+.nd--internal::after { width: 11px; height: 11px; border-radius: 2px; border: 0; background: var(--c-int); box-shadow: 0 0 0 2px var(--surface); }
 .nd--revision::after { width: 11px; height: 11px; background: var(--c-rev); box-shadow: 0 0 0 2px var(--surface); }
 .nd--notif::after    { width: 8px; height: 8px; border-radius: 1px; border: 1.5px solid var(--c-out); background: var(--surface);
                        transform: translate(-50%, -50%) rotate(45deg); }
@@ -256,6 +259,9 @@ h1 { font-family: var(--font-display); font-size: clamp(1.8rem, 1.3rem + 2vw, 2.
 /* An open to-do (say, an ethics application) whose date has passed: red, not faded. */
 .nd--late { opacity: 1; }
 .nd--late::after { border-color: var(--c-late) !important; }
+.nd--late.nd--internal::after { background: var(--c-late); }
+/* A projected deadline that is itself internal (ERA's notice of intent): dashed violet. */
+.nd--dl.nd--internal.nd--proj::after { background: var(--surface); border: 2px dashed var(--c-int); border-radius: 2px; box-shadow: none; }
 .nl.nl--late { color: var(--c-late); opacity: 1; }
 .nd:hover::after { outline: 2px solid var(--accent); outline-offset: 2px; }
 .nl {
@@ -423,6 +429,7 @@ td .as-tag + .as-tag { margin-left: 3px; }
     box-shadow: 0 10px 30px rgba(0,0,0,0.5);
 }
 #tip strong { display: block; font-size: 0.86rem; margin-bottom: 4px; }
+#tip .tip__who { margin-top: 6px; padding-left: 7px; border-left: 3px solid var(--c-int); }
 #tip dl { display: grid; grid-template-columns: auto 1fr; gap: 1px 10px; margin-top: 5px; }
 #tip dt { color: var(--ink-dim); }
 #tip dd { font-variant-numeric: tabular-nums; }
@@ -615,7 +622,7 @@ html.unlocked #lock { display: none; }
             <span><i class="sw sw--grant"></i>Grant</span>
             <span><i class="sw sw--ethics"></i>Ethics (REB) approval</span>
             <span><i class="sw sw--proj"></i>Projected date</span>
-            <span><i class="sw sw--int"></i>Internal deadline</span>
+            <span><i class="sw sw--int"></i>Ontario Tech internal deadline</span>
             <span><i class="sw sw--abs"></i>Abstract / notice of intent</span>
             <span><i class="sw sw--rev"></i>Revision due</span>
             <span><i class="sw sw--after"></i>Notification / results</span>
@@ -672,7 +679,7 @@ html.unlocked #lock { display: none; }
         </p>
         <p>
             Each submission is one row, with all its dates as marks on the same line:
-            internal deadlines (purple rings), abstract, the deadline itself, notification,
+            Ontario Tech&rsquo;s internal deadlines (violet squares; hover one for who to contact), abstract, the deadline itself, notification,
             a second-round revision (cyan) with its final notification, and camera-ready.
             Hover a mark for what it is; hover elsewhere on the row for every date at once.
             Different tracks of one conference (full papers, posters, demos) stay separate
@@ -709,6 +716,27 @@ html.unlocked #lock { display: none; }
             is ahead, submitted and waiting once it has passed, and planned for grants not started yet.
             The planned ones come from Ali&rsquo;s own list, and dates tagged
             <span class="pill pill--proj">projected</span> repeat last year&rsquo;s until the new call is out.
+        </p>
+        <p>
+            Planned grant dates were checked on 2&nbsp;December 2026 against each funder&rsquo;s page and
+            Ontario Tech&rsquo;s funding bulletin. The Insight Development Grant has two Ontario Tech
+            reviews before SSHRC&rsquo;s 2&nbsp;February deadline: comprehensive on 6&nbsp;January and
+            administrative on 18&nbsp;January. Where Ontario Tech has not posted an internal date yet, the
+            row uses the research office&rsquo;s standing rule: the full application, with the Research Grant
+            Authorization signed, goes in for administrative review at least 10 business days before the
+            agency deadline (the Canadian Space Agency call, Partnership Engage, the CIHR Catalyst Grant and
+            the CFI Leaders Fund). The CIHR Project Grant instead repeats Spring 2026&rsquo;s posted
+            pattern: a comprehensive review three weeks before and the mandatory administrative review the
+            day before CIHR&rsquo;s deadline. Each of these estimated dates says so in its label; replace it
+            when the bulletin posts the real one. Both CIHR grants also need a registration first
+            (3&nbsp;February for the Project Grant, 11&nbsp;March for the Catalyst Grant). The Space Agency call closes at 2:00&nbsp;pm
+            on 25&nbsp;January (its page says EDT, although January is on EST), and the CSA decides within
+            46&nbsp;weeks of closing, so the chart puts the decision at the latest date. The CFI Leaders Fund
+            has a round every 15&nbsp;February, 15&nbsp;June and 15&nbsp;October; the plan is June, after
+            Ontario Tech&rsquo;s own internal call (estimated for 17&nbsp;February, since the 2025 call closed about four months before its CFI round).
+            Partnership Engage and the Research Excellence Chairs have not published 2027 dates, so their
+            rows repeat 2026&rsquo;s (Partnership Engage&rsquo;s March round was the 16th in 2026 only because
+            the 15th was a Sunday). Mitacs Accelerate takes applications all year, so it has no row.
         </p>
         <p>
             Ethics approvals come from the lab&rsquo;s REB folders, one row per study. Recruitment cannot
@@ -820,11 +848,25 @@ html.unlocked #lock { display: none; }
        Every date not marked `proj` is published by the venue. A lane whose
        deadline has passed gets "closed" added to its sub-text automatically.
        ------------------------------------------------------------------ */
+    // Who to contact about Ontario Tech's own steps; tooltips show it on
+    // internal marks. First names and roles only, since this file is public.
+    // From the research office's interim assignments (1 Dec 2026): Raluca
+    // covers the Faculty of Science; Amber leaves 4 Dec and Ewa returns in
+    // early January.
+    var WHO = {
+        ors:    "Raluca, Grants Officer for the Faculty of Science, Office of Research Services (research@ontariotechu.ca)",
+        joanne: "Joanne, Grants Officer, Office of Research Services",
+        intl:   "International Office (international@ontariotechu.ca)",
+        rec:    "Lauren, Office of the VP Research (the 2026 contact)",
+        reb:    "Research Ethics Board office: Janice, Manager, Research Ethics"
+    };
+
     var GROUPS = [
         {
             // From each student's REB folder (study-profile.json, and status.json once
             // there is one). Open steps stay on the panel as overdue until done.
             venue: "Ethics approvals (REB) — Ontario Tech Research Ethics Board",
+            contact: WHO.reb,
             meta: "one row per study · the lab aims to submit 8 weeks before recruitment starts",
             url: "https://research.ontariotechu.ca/reb/index.php",
             lanes: [
@@ -841,6 +883,7 @@ html.unlocked #lock { display: none; }
         },
         {
             venue: "NFRF-E — New Frontiers in Research Fund, Exploration",
+            contact: WHO.ors,
             meta: "2026 competition · results by 31 Mar 2027",
             url: "https://sshrc-crsh.canada.ca/funding-financement/nfrf-fnfr/exploration/2026/competition-concours-eng.aspx",
             lanes: [
@@ -851,6 +894,7 @@ html.unlocked #lock { display: none; }
         },
         {
             venue: "Destination Horizon — SSHRC grant for Horizon Europe partnerships",
+            contact: WHO.ors,
             meta: "2026 competition, January cycle · up to $15,000 for one year · results Mar 2027",
             url: "https://sshrc-crsh.canada.ca/en/funding/opportunities/destination-horizon-grants/2026/competition.aspx",
             lanes: [
@@ -862,6 +906,7 @@ html.unlocked #lock { display: none; }
         },
         {
             venue: "Knowledge Synthesis Grant — SSHRC, Changing Nature of Security and Conflict",
+            contact: "Amber, Grants Officer (she leaves 4 Dec; Raluca, Grants Officer for Science, after that)",
             meta: "December 2026 competition, with NordForsk · $10k–$40k (Stream 1) or up to $78k (Stream 2) for one year · results Mar 2027",
             url: "https://sshrc-crsh.canada.ca/en/funding/opportunities/knowledge-synthesis-grants/2026/ksg-changing-nature-security-and-conflict.aspx",
             lanes: [
@@ -873,10 +918,11 @@ html.unlocked #lock { display: none; }
         },
         {
             venue: "CSA Explore Research Program — Preserving Human Skills and Agency in the Age of Intelligent Technologies",
+            contact: WHO.joanne,
             meta: "CSA Group · up to $150,000 over two years ($75,000 a year max) · notice of award Mar 2027 · research starts April 2027",
             url: "https://www.csastandards.org/csa-research-centre/csa-explore-research-program",
             lanes: [
-                { track: "Application", sub: "11:59 pm ET · CSA online portal", kind: "grant", dl: d(2026, 12, 1),
+                { track: "Application", sub: "11:59 pm ET · CSA online portal · submitted 25 Nov", kind: "grant", status: "submitted", dl: d(2026, 12, 1),
                   notif: d(2027, 3, 31), notifLabel: "Notice of award (March; no set day)",
                   steps: [{ d: d(2026, 11, 20), type: "internal", label: "Administrative review (Ontario Tech, extended from 17 Nov): application + RGA signed by the Dean" }] }
             ]
@@ -900,19 +946,9 @@ html.unlocked #lock { display: none; }
                   notif: d(2027, 2, 28), notifLabel: "Decision letters (February; about three months after the deadline)" }
             ]
         },
-        // Grants Ali plans to apply for and has not started (status "planned"),
-        // from his DeadLine calendar. They show on the Grants board as planned.
-        {
-            venue: "SSHRC Partnership Engage Grant",
-            meta: "$10k–$50k for one year · needs one arm's-length partner organization and its letter · Ontario Tech internal date TBD",
-            url: "https://sshrc-crsh.canada.ca/en/funding/opportunities/partnership-engage-grants.aspx",
-            lanes: [
-                { track: "Application", sub: "8:00 pm ET · only if a partner is ready, else the round around 15 Mar", kind: "grant",
-                  status: "planned", dl: d(2026, 12, 15) }
-            ]
-        },
         {
             venue: "Faculty Mobility for Partnership Building Program — Global Affairs Canada",
+            contact: WHO.intl,
             meta: "FMPBP 2027–2028 · up to $10,000 for 3–8 weeks of teaching or research in the EU, Latin America or the Caribbean, between 1 Apr 2027 and 31 Mar 2028 · needs a host invitation letter · Ontario Tech nominates up to five",
             url: "https://www.educanada.ca/scholarships-bourses/can/institutions/elap_faculty-pfla_professeurs.aspx?lang=eng",
             lanes: [
@@ -924,22 +960,43 @@ html.unlocked #lock { display: none; }
                           { d: d(2026, 12, 18), type: "internal", label: "Final processing with the International Office (14–18 Dec)" }] }
             ]
         },
+        // Grants Ali plans to apply for and has not started (status "planned"),
+        // from his DeadLine calendar and his "Grants for next 3 months" list,
+        // in deadline order. They show on the Grants board as planned.
+        // Dates checked 2 Dec 2026 on each funder's page and the Ontario Tech
+        // funding bulletin. Mitacs Accelerate has no deadline, so no row.
         {
-            venue: "Ontario Tech SSHRC Small Grant (Explore)",
-            meta: "internal · up to $10,000 · a pilot for the Insight Development Grant · 2027 call not posted yet",
+            venue: "Canadian Space Agency — Health and Life Sciences Data and Sample Mining, Cycle 5",
+            contact: WHO.ors,
+            meta: "CSA research announcement · Category 1 (data and sample mining): up to $75,000 for one year, using existing data or samples · needs proof of access to the data · ethics approval only before funds are released · Ontario Tech has not posted an internal date",
+            url: "https://www.asc-csa.gc.ca/eng/funding-programs/funding-opportunities/ao/2026-health-life-sciences-data-and-sample-mining-or-research-models-cycle-5.asp",
+            lanes: [
+                { track: "Application", sub: "2:00 pm (the CSA page says EDT) · online", kind: "grant", status: "planned",
+                  dl: d(2027, 1, 25), notif: d(2027, 12, 13), notifLabel: "Decision (within 46 weeks of closing; this is the latest)",
+                  steps: [{ d: d(2027, 1, 11), type: "internal", label: "Administrative review (Ontario Tech): application + signed RGA · estimate: 10 business days before, not posted yet" },
+                          { d: d(2027, 1, 11), type: "loi", label: "Request a CSA account; last day for questions (2:00 pm)" }] }
+            ]
+        },
+        {
+            venue: "Ontario Tech SSHRC Small Grant",
+            contact: WHO.joanne + " (the program page names her for submissions)",
+            meta: "internal · Explore up to $10,000 (a pilot for the Insight Development Grant) or Exchange up to $5,000 · grants start 1 Apr 2027",
             url: "https://research.ontariotechu.ca/faculty/funding/internal-sshrc-sg-program.php",
             lanes: [
-                { track: "Application", sub: "5:00 pm · last year's date", kind: "grant", status: "planned", proj: true,
-                  dl: d(2027, 1, 19) }
+                { track: "Application", sub: "5:00 pm · by email to the research office", kind: "grant", status: "planned",
+                  dl: d(2027, 1, 27) }
             ]
         },
         {
             venue: "SSHRC Insight Development Grant",
-            meta: "February 2027 competition · $10k–$100k for one or two years · results June 2027 · Ontario Tech internal review usually 2–4 weeks earlier",
+            contact: WHO.ors,
+            meta: "February 2027 competition · $10k–$100k for one or two years · results June 2027",
             url: "https://sshrc-crsh.canada.ca/en/funding/opportunities/insight-development-grants/2027/competition.aspx",
             lanes: [
                 { track: "Application", sub: "8:00 pm ET", kind: "grant", status: "planned", dl: d(2027, 2, 2),
-                  notif: d(2027, 6, 30), notifLabel: "Results (June; no set day)" }
+                  notif: d(2027, 6, 30), notifLabel: "Results (June; no set day)",
+                  steps: [{ d: d(2027, 1, 6), type: "internal", label: "Comprehensive review (Ontario Tech)" },
+                          { d: d(2027, 1, 18), type: "internal", label: "Administrative review (Ontario Tech)" }] }
             ]
         },
         {
@@ -953,13 +1010,72 @@ html.unlocked #lock { display: none; }
             ]
         },
         {
+            venue: "CIHR Project Grant — Spring 2027",
+            contact: WHO.ors,
+            meta: "CIHR's open competition · multi-year operating grants, no fixed cap · funding from 1 Oct 2027 · best as co-applicant with a health researcher leading · Ontario Tech's internal dates are estimated from Spring 2026",
+            url: "https://www.researchnet-recherchenet.ca/rnr16/vwOpprtntyDtls.do?prog=4530&language=E",
+            lanes: [
+                { track: "Application", sub: "registration first · ResearchNet", kind: "grant", status: "planned",
+                  dl: d(2027, 3, 3), notif: d(2027, 7, 21), notifLabel: "Notice of decision",
+                  steps: [{ d: d(2027, 2, 3), type: "loi", label: "Registration" },
+                          { d: d(2027, 2, 10), type: "internal", label: "Comprehensive review (Ontario Tech, optional) · estimate: 3 weeks before, as in Spring 2026" },
+                          { d: d(2027, 3, 2), type: "internal", label: "Administrative review (Ontario Tech, mandatory) · estimate: the day before, as in Spring 2026" }] }
+            ]
+        },
+        {
+            venue: "SSHRC Partnership Engage Grant",
+            contact: WHO.ors,
+            meta: "$10k–$50k for one year · needs one arm's-length partner organization and its letter · rounds every 15 Mar, Jun, Sep and Dec; the 2027 dates are not out yet · Ontario Tech lists its internal date as TBD",
+            url: "https://sshrc-crsh.canada.ca/en/funding/opportunities/partnership-engage-grants.aspx",
+            lanes: [
+                { track: "Application", sub: "8:00 pm ET · skipping the 15 Dec round while the partner defines its problem", kind: "grant",
+                  status: "planned", proj: true, dl: d(2027, 3, 15),
+                  steps: [{ d: d(2027, 3, 1), type: "internal", label: "Administrative review (Ontario Tech): application + signed RGA · estimate: 10 business days before, not posted yet" }] }
+            ]
+        },
+        {
+            venue: "Ontario Tech Research Excellence Chairs — Stream 2, Ignite",
+            contact: WHO.rec,
+            meta: "internal, VP Research · up to $15,000 a year for two years · comes with the title Research Excellence Chair · needs a reference letter · 2027 call not posted yet (last year it opened 2 Feb)",
+            url: "https://shared.ontariotechu.ca/shared/department/research/funding/rec/rec-guidelines-final.pdf",
+            lanes: [
+                { track: "Application", sub: "last year's date", kind: "grant", status: "planned", proj: true,
+                  dl: d(2027, 3, 30), notif: d(2027, 6, 30), notifLabel: "Decisions (June last year; funds from 1 Jul)" }
+            ]
+        },
+        {
+            venue: "CIHR Catalyst Grant — AI-enabled digital technologies and brain & mental health",
+            contact: WHO.ors,
+            meta: "up to $200,000 for one year · about 12 grants · needs a co-lead from mental health, psychology, neuroscience, public health or social science · must study benefits and harms together · peer review 14–16 Sep 2027 · Ontario Tech has not posted an internal date",
+            url: "https://www.researchnet-recherchenet.ca/rnr16/vwOpprtntyDtls.do?prog=4574&language=E",
+            lanes: [
+                { track: "Application", sub: "registration is mandatory · ResearchNet", kind: "grant", status: "planned",
+                  dl: d(2027, 4, 8), notif: d(2027, 11, 18), notifLabel: "Notice of decision",
+                  steps: [{ d: d(2027, 3, 11), type: "loi", label: "Registration: 1-page summary and team (no CVs)" },
+                          { d: d(2027, 3, 24), type: "internal", label: "Administrative review (Ontario Tech): application + signed RGA · estimate: 10 business days before, not posted yet" }] }
+            ]
+        },
+        {
             venue: "Ontario Early Researcher Award — Round 21",
+            contact: WHO.ors,
             meta: "Ontario · needs a $50,000 institutional cash match · Ministry deadline around late November 2027",
             url: "https://research.ontariotechu.ca/faculty/funding/funding-bulletin.php",
             lanes: [
-                { track: "Notice of intent", sub: "Ontario Tech internal · estimated from Round 20", kind: "grant", status: "planned", proj: true,
+                { track: "Notice of intent", sub: "Ontario Tech internal · estimated from Round 20", kind: "grant", status: "planned", proj: true, dlInternal: true,
                   dl: d(2027, 5, 24), dlLabel: "Internal notice of intent (missing it means missing the round)",
                   steps: [{ d: d(2027, 3, 1), type: "internal", label: "Line up 3 referees (2 at arm's length) and confirm the $50,000 match" }] }
+            ]
+        },
+        {
+            venue: "CFI John R. Evans Leaders Fund — lab equipment, with Ontario's Small Infrastructure Fund",
+            contact: WHO.ors,
+            meta: "CFI pays up to 40% of the equipment cost and Ontario matches another 40% · rounds every 15 Feb, 15 Jun and 15 Oct (16 Feb in 2027, since the 15th is Family Day) · Ontario Tech submits, after its own internal call, which is not posted yet (in 2025 it closed about 4 months before the CFI round)",
+            url: "https://www.innovation.ca/apply-manage-awards/funding-opportunities/john-r-evans-leaders-fund",
+            lanes: [
+                { track: "Application", sub: "target round · Ontario Tech submits", kind: "grant",
+                  status: "planned", dl: d(2027, 6, 15),
+                  steps: [{ d: d(2027, 2, 17), type: "internal", label: "Ontario Tech internal call closes · estimate: about 4 months before, as in 2025" },
+                          { d: d(2027, 6, 1), type: "internal", label: "Administrative review (Ontario Tech): application + signed RGA · estimate: 10 business days before, not posted yet" }] }
             ]
         },
         {
@@ -1172,11 +1288,12 @@ html.unlocked #lock { display: none; }
         nodes.forEach(function (n, k) {
             var x = pct(n.d), gone = n.d < TODAY ? " nd--past" : "";
             var late = n.open && n.d < TODAY;   // an open to-do whose date has passed
-            bits += '<i class="nd nd--' + n.type + (n.type === "dl" && L.proj ? " nd--proj" : "") + gone +
+            var intDl = n.type === "dl" && L.dlInternal;
+            bits += '<i class="nd nd--' + n.type + (intDl ? " nd--internal" : "") + (n.type === "dl" && L.proj ? " nd--proj" : "") + gone +
                     (late ? " nd--late" : "") + '" data-n="' + k + '" style="left:' + x + '%"></i>';
             if (n.side) {
                 var edge = x < 3 ? " nl--l" : x > 97 ? " nl--r" : "";
-                bits += '<span class="nl nl--' + n.side + " nl--" + n.type + edge + (gone ? " nl--past" : "") +
+                bits += '<span class="nl nl--' + n.side + " nl--" + (intDl ? "internal" : n.type) + edge + (gone ? " nl--past" : "") +
                         (late ? " nl--late" : "") + '" style="left:' + x + '%">' + n.d.toLocaleDateString("en-CA", SHORT) + '</span>';
             }
         });
@@ -1353,6 +1470,9 @@ html.unlocked #lock { display: none; }
             // Over a node: that milestone. Anywhere else on the row: all of them.
             var list = nd ? [L._nodes[+nd.dataset.n]] : L._nodes;
             var days = Math.round(((nd ? list[0].d : L.dl) - TODAY) / 86400000);
+            var isInt = function (n) { return n.type === "internal" || (n.type === "dl" && L.dlInternal); };
+            var who = L._contact && (nd ? isInt(list[0]) : L._nodes.some(isInt))
+                ? "<div class='tip__who'><b>Contact:</b> " + esc(L._contact) + "</div>" : "";
             tip.innerHTML = "<strong>" + esc(L._venue) + "</strong>" + esc(L.track) +
                 (L.proj ? " · projected" : "") +
                 (nd ? "<div style='margin-top:6px'><b>" + esc(list[0].label) + "</b><br>" + fmt(list[0].d) + "</div>"
@@ -1360,6 +1480,7 @@ html.unlocked #lock { display: none; }
                           return "<dt>" + esc(n.label) + "</dt><dd>" + fmt(n.d) + "</dd>";
                       }).join("") +
                       (L._conf ? "<dt>Event</dt><dd>" + fmtRange(L._conf) + "</dd>" : "") + "</dl>") +
+                who +
                 (L._as && L._as.length
                     ? "<div style='margin-top:6px'><b>Assigned:</b> " + L._as.map(function (it) {
                           return esc(it.student) + " (" + esc(it.project) + (it.state === "submitted" ? ", submitted" : "") + ")";
@@ -1526,7 +1647,7 @@ html.unlocked #lock { display: none; }
         return namesOn(L).length > 0 || L.kind === "grant" || L.ours === true;
     }
 
-    function swatchOf(n) { return n.type === "dl" ? n.lane.kind : SWATCH[n.type]; }
+    function swatchOf(n) { return n.type === "dl" ? (n.lane.dlInternal ? "int" : n.lane.kind) : SWATCH[n.type]; }
 
     // "Revised paper due" then where: "CHI 2027 · Papers". A grant's
     // "Application" row needs no track name.
@@ -1701,6 +1822,7 @@ html.unlocked #lock { display: none; }
                     ' · <a href="' + esc(g.url) + '" target="_blank" rel="noopener">call</a></span></div>';
             g.lanes.forEach(function (L) {
                 L._venue = g.venue; L._conf = L.conf || g.conf; L._url = g.url; L._i = i;
+                L._contact = L.contact || g.contact || "";
                 L._row = AS_OK ? UXIDAssign.rowFor(ROWS[UXIDAssign.normaliseVenue(g.venue)] || [], g.venue, L) : null;
                 html += laneHTML(L, i++);
             });
