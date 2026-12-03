@@ -668,11 +668,12 @@ html.unlocked #lock { display: none; }
         </p>
         <p>
             IMWUT is a journal. New papers go in on 1&nbsp;February, 1&nbsp;May and 1&nbsp;November;
-            1&nbsp;August takes major-revision resubmissions only. IMWUT publishes rules rather than
-            dates, so each cycle&rsquo;s row shows the dates those rules give: a first decision about
-            eight weeks after the deadline, minor revisions due within four weeks of it, a major
-            revision resubmitted at one of the next two deadlines, and a second decision about eight
-            weeks after that (the tooltip gives the later option too). Accepted IMWUT papers are
+            1&nbsp;August takes major-revision resubmissions only. Decisions use the dates IMWUT aims
+            for (2&nbsp;January, 31&nbsp;March, 1&nbsp;July and 31&nbsp;October). The rest are rules
+            rather than dates, so each cycle&rsquo;s row shows the dates they give: minor revisions
+            due within four weeks of the decision, a major revision resubmitted at one of the next
+            two deadlines, and a second decision on that deadline&rsquo;s decision date (the tooltip
+            gives the later option too). Accepted IMWUT papers are
             presented at UbiComp/ISWC, which runs 3&ndash;7&nbsp;October 2027 in Seoul. Tracks whose
             deadline has passed are greyed out and marked closed; they stay on the chart so the
             review and revision milestones that follow them remain visible.
@@ -1080,32 +1081,33 @@ html.unlocked #lock { display: none; }
         },
         {
             venue: "IMWUT — journal, quarterly intake",
-            meta: "Proc. ACM Interactive, Mobile, Wearable and Ubiquitous Technologies · 23:59 AoE, firm · new papers 1 Feb, 1 May, 1 Nov · decision about 8 weeks after each deadline · presented at UbiComp/ISWC (2027: Seoul, 3–7 Oct)",
+            meta: "Proc. ACM Interactive, Mobile, Wearable and Ubiquitous Technologies · 23:59 AoE, firm · new papers 1 Feb, 1 May, 1 Nov · decisions by 2 Jan, 31 Mar, 1 Jul, 31 Oct · presented at UbiComp/ISWC (2027: Seoul, 3–7 Oct)",
             url: "https://dl.acm.org/journal/imwut/how-to-submit",
-            // IMWUT gives rules, not dates: a decision about 8 weeks after the
-            // deadline; minor revisions within 4 weeks of it; a major revision
-            // goes in at one of the next two quarterly deadlines and gets a
-            // second decision about 8 weeks later. The dates below follow
-            // those rules, so they are approximate.
+            // Decisions: IMWUT's submission email gives the dates it aims for
+            // (2 Jan, 31 Mar, 1 Jul and 31 Oct for the 1 Nov, 1 Feb, 1 May and
+            // 1 Aug deadlines). The rest are rules, not dates: minor revisions
+            // within 4 weeks of the decision; a major revision goes in at one
+            // of the next two quarterly deadlines and is decided by that
+            // deadline's date. Revision dates below follow those rules.
             lanes: [
                 { track: "New submissions", sub: "Nov 2026 cycle", kind: "paper", dl: d(2026, 11, 1),
-                  notif: d(2026, 12, 27), notifLabel: "First decision (about 8 weeks after the deadline)",
-                  steps: [{ d: d(2027, 1, 24), type: "revision", label: "Minor revisions due (within 4 weeks of the decision)" },
+                  notif: d(2027, 1, 2), notifLabel: "First decision (IMWUT aims for 2 Jan)",
+                  steps: [{ d: d(2027, 1, 30), type: "revision", label: "Minor revisions due (within 4 weeks of the decision)" },
                           { d: d(2027, 2, 1), type: "revision", label: "Major revision: resubmit by 1 Feb (or 1 May)" },
-                          { d: d(2027, 3, 29), type: "notif", label: "Second decision, if resubmitted 1 Feb (about 8 weeks; 1 May → about 26 Jun)" }] },
-                { track: "New submissions", sub: "Feb 2027 cycle", kind: "paper", dl: d(2027, 2, 1),
-                  notif: d(2027, 3, 29), notifLabel: "First decision (about 8 weeks after the deadline)",
-                  steps: [{ d: d(2027, 4, 26), type: "revision", label: "Minor revisions due (within 4 weeks of the decision)" },
+                          { d: d(2027, 3, 31), type: "notif", label: "Second decision, if resubmitted 1 Feb (1 May → by 1 Jul)" }] },
+                { track: "New submissions", sub: "Feb 2027 cycle · Zawad's paper", kind: "paper", people: ["Zawad"], dl: d(2027, 2, 1),
+                  notif: d(2027, 3, 31), notifLabel: "First decision (IMWUT aims for 31 Mar)",
+                  steps: [{ d: d(2027, 4, 28), type: "revision", label: "Minor revisions due (within 4 weeks of the decision)" },
                           { d: d(2027, 5, 1), type: "revision", label: "Major revision: resubmit by 1 May (or 1 Aug)" },
-                          { d: d(2027, 6, 26), type: "notif", label: "Second decision, if resubmitted 1 May (about 8 weeks; 1 Aug → about 26 Sep)" }] },
+                          { d: d(2027, 7, 1), type: "notif", label: "Second decision, if resubmitted 1 May (1 Aug → by 31 Oct)" }] },
                 { track: "New submissions", sub: "May 2027 cycle", kind: "paper", dl: d(2027, 5, 1),
-                  notif: d(2027, 6, 26), notifLabel: "First decision (about 8 weeks after the deadline)",
-                  steps: [{ d: d(2027, 7, 24), type: "revision", label: "Minor revisions due (within 4 weeks of the decision)" },
+                  notif: d(2027, 7, 1), notifLabel: "First decision (IMWUT aims for 1 Jul)",
+                  steps: [{ d: d(2027, 7, 29), type: "revision", label: "Minor revisions due (within 4 weeks of the decision)" },
                           { d: d(2027, 8, 1), type: "revision", label: "Major revision: resubmit by 1 Aug (or 1 Nov)" },
-                          { d: d(2027, 9, 26), type: "notif", label: "Second decision, if resubmitted 1 Aug (about 8 weeks; 1 Nov → about 27 Dec)" }] },
+                          { d: d(2027, 10, 31), type: "notif", label: "Second decision, if resubmitted 1 Aug (1 Nov → by 2 Jan 2028)" }] },
                 { track: "Major-revision resubmissions", sub: "Aug 2027 · no new submissions", kind: "paper", dl: d(2027, 8, 1),
-                  notif: d(2027, 9, 26), notifLabel: "Decision: accept with minor revisions, or reject (about 8 weeks)",
-                  steps: [{ d: d(2027, 10, 24), type: "revision", label: "Minor revisions due (within 4 weeks of the decision)" }] }
+                  notif: d(2027, 10, 31), notifLabel: "Decision: accept with minor revisions, or reject (IMWUT aims for 31 Oct)",
+                  steps: [{ d: d(2027, 11, 28), type: "revision", label: "Minor revisions due (within 4 weeks of the decision)" }] }
             ]
         },
         {
