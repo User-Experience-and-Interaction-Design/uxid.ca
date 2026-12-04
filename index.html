@@ -177,7 +177,7 @@
          replaced. Dropping it removes a render-blocking stylesheet and ~80 KB of JS. -->
 
     <!-- Site stylesheet. Bump ?v= to bust caches. -->
-    <link rel="stylesheet" href="styles.css?v=2026-10-21a">
+    <link rel="stylesheet" href="styles.css?v=2026-12-04a">
 
 
 <!-- Bootstrap Carousel CSS and JS (for automatic sliding) -->
@@ -1266,6 +1266,18 @@
              card links to the matching dated item in the list below. -->
         <ul class="highlights" aria-label="News highlights">
             <li class="highlight">
+                <a href="#news-showcase-2026-best-overall">
+                    <img loading="lazy" src="images/showcase2026-award-640.webp" alt=""
+                         srcset="images/showcase2026-award-320.webp 320w, images/showcase2026-award-640.webp 640w, images/showcase2026-award-1280.webp 1280w"
+                         sizes="(max-width: 900px) 78vw, 285px"
+                         width="1280" height="720">
+                    <span class="highlight__body">
+                        <time class="news-date-chip" datetime="2026-12">Dec 2026</time>
+                        <span class="highlight__title">Best Overall at the Ontario Tech Graduate Showcase 2026</span>
+                    </span>
+                </a>
+            </li>
+            <li class="highlight">
                 <a href="#news-cser-2026-two-posters">
                     <img loading="lazy" src="images/cser2026-640.webp" alt=""
                          srcset="images/cser2026-320.webp 320w, images/cser2026-640.webp 640w, images/cser2026-1280.webp 1280w"
@@ -1301,27 +1313,32 @@
                     </span>
                 </a>
             </li>
-            <li class="highlight">
-                <a href="#news-cog-2026-ridge">
-                    <img loading="lazy" src="images/ridge_cog_presentation-640.webp" alt=""
-                         srcset="images/ridge_cog_presentation-320.webp 320w, images/ridge_cog_presentation-640.webp 640w, images/ridge_cog_presentation-1280.webp 1280w"
-                         sizes="(max-width: 900px) 78vw, 285px"
-                         width="1920" height="1080">
-                    <span class="highlight__body">
-                        <time class="news-date-chip" datetime="2026-09">Sep 2026</time>
-                        <span class="highlight__title">RIDGE presented at IEEE CoG 2026, Madrid</span>
-                    </span>
-                </a>
-            </li>
         </ul>
 
         <ul style="list-style: none; padding: 0;">
+
+            <li class="news-item" id="news-showcase-2026-best-overall" data-summary="Al Shifan wins Best Overall (General Stream) at the Ontario Tech Graduate Showcase 2026" data-photo="images/showcase2026-award-640.webp"
+                data-photo-srcset="images/showcase2026-award-320.webp 320w, images/showcase2026-award-640.webp 640w, images/showcase2026-award-1280.webp 1280w">
+                <svg class="icon news-icon" aria-hidden="true"><use href="#i-trophy"/></svg>
+                <span class="news-text">
+                    <time class="news-date-chip" datetime="2026-12">Dec 2026</time><a class="news-permalink" href="#news-showcase-2026-best-overall" aria-label="Permalink to this news item" title="Permalink">#</a><span class="news-new-badge">New</span>
+                    <strong>Al Muqshith Mohammed Shifan</strong> won <strong>Best Overall in the General Stream</strong> at the <strong>Ontario Tech Graduate Showcase 2026</strong> on 2 December, for the poster <strong>"Does your LLM NPC remember how the player felt?"</strong> with Kevin Chua, Cristiano Politowski and Loutfouz Zaman, a joint project with the Code &amp; Sorcery Lab and the GaMER Lab. The poster introduces <strong>AFTERSTATE</strong>, a benchmark for NPC memory: across 219 conversations, the notes an LLM NPC keeps hold on to fewer of the player&rsquo;s feelings than facts, and simply telling the memory to keep feelings brought back 7.6 points more at the same memory size (early results). Three more lab members presented their research: <strong>Mohammed Nasif Zawad</strong> with <strong>"Smartwatch Input from the Resting Wrist"</strong>, <strong>Kevin Chua</strong> with <strong>"SUBTXT: Measuring Hidden Rule Breaks in Character Dialogue"</strong>, and <strong>Farnaz Sadat Mirnezami</strong> with <strong>"Causal Health Agent: From Wearable Sensor Anomalies to Evidence-Grounded Explanations"</strong>. Congratulations, Al, and well done, everyone!
+                    <span class="news-gallery">
+                        <a href="images/showcase2026-award-1280.webp" target="_blank" rel="noopener"><img loading="lazy" src="images/showcase2026-award-320.webp" alt="Al Shifan holding the Best Overall certificate beside the AFTERSTATE poster" width="320" height="180"></a>
+                        <a href="images/showcase2026-group-1280.webp" target="_blank" rel="noopener"><img loading="lazy" src="images/showcase2026-group-320.webp" alt="Zawad, Kevin, Al, Farnaz and another student at the Graduate Showcase" width="320" height="240"></a>
+                        <a href="images/showcase2026-zawad-1280.webp" target="_blank" rel="noopener"><img loading="lazy" src="images/showcase2026-zawad-320.webp" alt="Mohammed Nasif Zawad with the poster Smartwatch Input from the Resting Wrist" width="320" height="271"></a>
+                        <a href="images/showcase2026-kevin-1280.webp" target="_blank" rel="noopener"><img loading="lazy" src="images/showcase2026-kevin-320.webp" alt="Kevin Chua with the SUBTXT poster" width="320" height="310"></a>
+                        <a href="images/showcase2026-farnaz-1280.webp" target="_blank" rel="noopener"><img loading="lazy" src="images/showcase2026-farnaz-320.webp" alt="Farnaz Sadat Mirnezami with the Causal Health Agent poster" width="320" height="280"></a>
+                        <a href="images/showcase2026-al-1280.webp" target="_blank" rel="noopener"><img loading="lazy" src="images/showcase2026-al-320.webp" alt="Al Shifan with the AFTERSTATE poster" width="320" height="287"></a>
+                    </span>
+                </span>
+            </li>
 
             <li class="news-item" id="news-cser-2026-two-posters" data-summary="Two posters accepted at CSER 2026: NPCs that stay in character, and agents that playtest" data-photo="images/cser2026-640.webp"
                 data-photo-srcset="images/cser2026-320.webp 320w, images/cser2026-640.webp 640w, images/cser2026-1280.webp 1280w">
                 <svg class="icon news-icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
                 <span class="news-text">
-                    <time class="news-date-chip" datetime="2026-11">Nov 2026</time><a class="news-permalink" href="#news-cser-2026-two-posters" aria-label="Permalink to this news item" title="Permalink">#</a><span class="news-new-badge">New</span>
+                    <time class="news-date-chip" datetime="2026-11">Nov 2026</time><a class="news-permalink" href="#news-cser-2026-two-posters" aria-label="Permalink to this news item" title="Permalink">#</a>
                     Two posters have been accepted at the <strong>Consortium for Software Engineering Research (CSER 2026)</strong>, both with our student <strong>Kevin Chua</strong> and Al Shifan, in collaboration with the Code &amp; Sorcery Lab and the GaMER Lab. <strong>"Trait Activation Steering: Keeping Small-Model NPCs in Character"</strong>, led by Kevin, steers a small language model&rsquo;s hidden state while it runs, so an NPC stays in character through a 20-turn attack without fine-tuning. <strong>"Evolved Neural Agents as Tireless Playtesters"</strong>, led by Al, uses frozen evolved agents as regression tests for game levels; across 130 small edits to 28 levels in 4 games they caught 70 of the 76 edits that changed play, with no false alarms on 54 unchanged controls. Congratulations, Kevin and Al!
                 </span>
             </li>
@@ -1614,6 +1631,19 @@
             <h3 class="people-x2">Graduate Students</h3>
             <div class="team-grid people-x3">
 
+        <!-- Card for A S M Lutfor Rahman Rabbi (PhD, joining Jan 2027; listed first).
+             Initials stand in until the photo arrives: swap the span for an <img>. -->
+        <div class="team-card">
+            <div class="image-container team-avatar">
+                <span class="team-avatar__initials" aria-hidden="true">LR</span>
+            </div>
+            <h4 class="team-name">A S M Lutfor Rahman Rabbi</h4>
+            <span class="pill-grad">PhD</span>
+            <p class="team-dates">(Jan 2027)</p>
+            <div class="contact-info">
+            </div>
+        </div>
+
         <!-- Card for Mohammad Zawad -->
         <div class="team-card people-x1">
             <div class="image-container team-avatar">
@@ -1670,6 +1700,46 @@
             <h4 class="team-name">Sadnima Amin Chowdhury</h4>
             <span class="pill-grad">Master's</span>
             <p class="team-dates">(Sep 2026)</p>
+            <div class="contact-info">
+            </div>
+        </div>
+
+        <!-- Joining January 2027 (the PhD student is first in this list).
+             Initials stand in until their photos arrive: swap each
+             <span class="team-avatar__initials"> for an <img>. -->
+
+        <!-- Card for Abdullah Al Rafee -->
+        <div class="team-card">
+            <div class="image-container team-avatar">
+                <span class="team-avatar__initials" aria-hidden="true">AR</span>
+            </div>
+            <h4 class="team-name">Abdullah Al Rafee</h4>
+            <span class="pill-grad">Master's</span>
+            <p class="team-dates">(Jan 2027)</p>
+            <div class="contact-info">
+            </div>
+        </div>
+
+        <!-- Card for Mohammed Mofiz Uddin -->
+        <div class="team-card">
+            <div class="image-container team-avatar">
+                <span class="team-avatar__initials" aria-hidden="true">MU</span>
+            </div>
+            <h4 class="team-name">Mohammed Mofiz Uddin</h4>
+            <span class="pill-grad">Master's</span>
+            <p class="team-dates">(Jan 2027)</p>
+            <div class="contact-info">
+            </div>
+        </div>
+
+        <!-- Card for Nicholas Lee -->
+        <div class="team-card">
+            <div class="image-container team-avatar">
+                <span class="team-avatar__initials" aria-hidden="true">NL</span>
+            </div>
+            <h4 class="team-name">Nicholas Lee</h4>
+            <span class="pill-grad">Master's</span>
+            <p class="team-dates">(Jan 2027)</p>
             <div class="contact-info">
             </div>
         </div>

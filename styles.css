@@ -1901,6 +1901,33 @@ button.btn-pub {
     .highlight { flex: 0 0 78%; scroll-snap-align: start; }
 }
 
+/* Team card stand-in until a member's photo arrives: their initials. */
+.team-avatar__initials {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; height: 100%;
+    box-sizing: border-box; background: var(--color-surface-raised); border: 3px solid #F4D03F; border-radius: 50%;
+    color: #F4D03F; font-size: 2.2rem; font-weight: 700; letter-spacing: 1px;
+}
+
+/* A news item's photo row: small crops that open the full picture. */
+.news-gallery {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-2);
+    margin-top: var(--space-3);
+}
+.news-gallery a {
+    display: block; border-radius: var(--radius-sm); overflow: hidden;
+    border: 1px solid var(--color-border); transition: border-color 0.25s ease;
+}
+.news-gallery a:hover { border-color: rgba(244,208,63,0.35); }
+.news-gallery a:focus-visible { outline: 2px solid #F4D03F; outline-offset: 2px; }
+.news-gallery img {
+    display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
+    transition: transform 0.25s ease;
+}
+.news-gallery a:hover img { transform: scale(1.04); }
+@media (max-width: 640px) { .news-gallery { grid-template-columns: repeat(3, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .news-gallery img, .news-gallery a { transition: none; } }
+
 /* ===== Phase 4: Hero eyebrow on phones =================================== */
 .hero__eyebrow-short { display: none; }
 @media (max-width: 600px) {

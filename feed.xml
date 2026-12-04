@@ -11,6 +11,14 @@
          Keep <guid> identical to the news item's permalink. -->
 
     <item>
+      <title>Best Overall at the Ontario Tech Graduate Showcase 2026</title>
+      <link>https://uxid.ca/#news-showcase-2026-best-overall</link>
+      <guid isPermaLink="true">https://uxid.ca/#news-showcase-2026-best-overall</guid>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 -0500</pubDate>
+      <description>Al Muqshith Mohammed Shifan won Best Overall in the General Stream at the Ontario Tech Graduate Showcase 2026 for the poster "Does your LLM NPC remember how the player felt?", which introduces AFTERSTATE, a benchmark for NPC memory. Mohammed Nasif Zawad, Kevin Chua and Farnaz Sadat Mirnezami also presented their research.</description>
+    </item>
+
+    <item>
       <title>Two posters accepted at CSER 2026: NPCs that stay in character, and agents that playtest</title>
       <link>https://uxid.ca/#news-cser-2026-two-posters</link>
       <guid isPermaLink="true">https://uxid.ca/#news-cser-2026-two-posters</guid>
