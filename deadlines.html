@@ -26,7 +26,7 @@
         } catch (e) {}
     </script>
 
-    <meta name="description" content="Submission deadlines the UXID Lab at Ontario Tech University is tracking: CHI, DIS, MobileHCI, IMWUT, IEEE TVCG, EuroVis, IUI and IEEE BigData, the lab&rsquo;s research grants by stage, and its ethics approvals.">
+    <meta name="description" content="Submission deadlines the UXID Lab at Ontario Tech University is tracking: CHI, DIS, MobileHCI, UIST, IMWUT, IEEE TVCG, EuroVis, IUI, IEEE BigData, IJCAI, KDD and ECML PKDD, the lab&rsquo;s research grants by stage, and its ethics approvals.">
     <title>Deadlines | UXID Lab</title>
     <link rel="canonical" href="https://uxid.ca/deadlines.html">
     <meta name="theme-color" content="#1D3557">
@@ -276,6 +276,110 @@ h1 { font-family: var(--font-display); font-size: clamp(1.8rem, 1.3rem + 2vw, 2.
 .nl--internal { color: var(--c-int); }
 .nl--revision { color: var(--c-rev); }
 .nl--past { opacity: 0.5; }
+
+/* ---------- Timeline: every upcoming date on one line ----------
+   Horizontal: one time axis, marks that share a stretch of days stack up,
+   deadlines labelled underneath. Vertical: one line down the page, a row
+   per date, months folded after the first three. Same marks, colours and
+   filters as the chart below. */
+.tl {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 12px 16px 14px; margin-bottom: 18px;
+}
+.tl__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 8px; }
+.tl__head h2 { font-family: var(--font-display); font-size: 1.15rem; color: var(--ink); }
+.tl__note { font-size: 0.78rem; color: var(--ink-dim); }
+.tl__head .filters { margin-left: auto; }
+.tl__h { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; }
+.tl__in { position: relative; }   /* at least 900 px wide; scrolls sideways on a phone */
+.tl__m { position: absolute; top: 0; bottom: 0; border-left: 1px solid rgba(255,255,255,0.07); }
+.tl__m--alt { background: rgba(255,255,255,0.025); }
+.tl__m span {
+    position: absolute; top: 2px; left: 5px; white-space: nowrap;
+    font-size: 0.64rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-dim);
+}
+.tl__m span b { color: var(--accent); margin-left: 4px; }
+.tl__axis { position: absolute; left: 0; right: 0; height: 2px; background: var(--line-strong); }
+.tl__today { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); opacity: 0.85; }
+.tl__h .nd { cursor: pointer; }
+.tl__lbl {
+    position: absolute; white-space: nowrap; font-size: 0.62rem; line-height: 1; font-weight: 700;
+    color: var(--ink-muted); font-variant-numeric: tabular-nums; pointer-events: none;
+}
+.tl__lbl::before {   /* a short tick from the label up to the axis */
+    content: ""; position: absolute; left: var(--tick, 50%); bottom: 100%; width: 1px; height: var(--rise, 6px);
+    background: rgba(255,255,255,0.16);
+}
+.tl .soon { color: var(--c-late); }
+.tl .near { color: #FB923C; }
+.tl__v details { border-top: 1px solid var(--line); }
+.tl__v details:first-child { border-top: 0; }
+.tl__v summary {
+    cursor: pointer; padding: 7px 2px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent); list-style-position: inside;
+}
+.tl__v summary span { color: var(--ink-dim); font-weight: 400; letter-spacing: 0; text-transform: none; margin-left: 8px; }
+.tl__v ol { list-style: none; margin: 2px 0 10px 11px; border-left: 2px solid var(--line-strong); }
+.tl__i {
+    display: grid; grid-template-columns: 22px 104px 92px minmax(0, 1fr); align-items: center; gap: 8px;
+    margin-left: -12px; padding: 3px 0; font-size: 0.84rem;
+}
+.tl__ico { position: relative; width: 22px; height: 20px; }
+.tl__ico .nd { left: 50%; cursor: default; }
+.tl__d { color: var(--ink); font-variant-numeric: tabular-nums; }
+.tl__rel { color: var(--ink-dim); font-size: 0.78rem; }
+.tl__w { min-width: 0; color: var(--ink-muted); }
+.tl__w b { color: var(--ink); font-weight: 600; }
+.tl__empty { color: var(--ink-dim); font-size: 0.85rem; padding: 6px 0; }
+@media (max-width: 760px) {
+    .tl__i { grid-template-columns: 22px 88px minmax(0, 1fr); }
+    .tl__rel { display: none; }
+}
+
+/* ---------- Compact view: one thin line per submission ----------
+   Grants, papers and ethics in three blocks, soonest first, with the venue
+   in the row's own label instead of a heading of its own. Only the
+   deadline keeps a date label (beside its mark); every other date is on
+   hover. */
+.gantt--compact { max-height: 86vh; }
+.group--sec { padding: 7px 14px 5px; }
+.group--sec h2 {
+    font-family: inherit; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent);
+}
+.group--sec .meta { font-size: 0.72rem; }
+.gantt--compact .lane__label { padding: 3px 10px 3px 14px; font-size: 0.78rem; line-height: 1.25; gap: 6px; }
+.gantt--compact .lane__label .txt { flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gantt--compact .lane__label .vn { font-weight: 700; }
+.gantt--compact .lane__label .sub { display: inline; font-size: 0.7rem; }
+.gantt--compact .lane__label .flag { margin-left: 4px; font-size: 0.56rem; padding: 0 4px; }
+.gantt--compact .as-tags { margin-top: 0; flex-wrap: nowrap; flex: none; max-width: 42%; overflow: hidden; }
+.gantt--compact .as-add-l { display: none; }
+.gantt--compact .lane__track { height: 26px; }
+.gantt--compact .nd { width: 16px; height: 16px; margin: -8px 0 0 -8px; }
+.gantt--compact .nl { display: none; }
+.gantt--compact .nl--main { display: block; top: 50%; bottom: auto; transform: translate(9px, -50%); }
+.gantt--compact .nl--main.nl--r { transform: translate(calc(-100% - 9px), -50%); }
+/* Month lines down every row, every other month lightly shaded, so marks in
+   the same month line up by eye. Behind the marks; the label column and the
+   month scale cover it. */
+.mgrid { position: absolute; top: 42px; bottom: 0; left: var(--label-w); right: 0; pointer-events: none; }
+.mgrid__m { position: absolute; top: 0; bottom: 0; border-left: 1px solid rgba(255,255,255,0.06); }
+.mgrid__m--alt { background: rgba(255,255,255,0.028); }
+.mgrid__m--q { border-left-color: rgba(255,255,255,0.13); }
+/* Every other row a shade lighter, counted afresh in each block. */
+.gantt--compact .lane--alt { background: rgba(255,255,255,0.022); }
+.gantt--compact .lane--alt .lane__label { background: #232D3B; }
+.gantt--compact .lane:hover .lane__label { background: #262F3D; }
+/* Results (notification, camera-ready) step back so deadlines stand out. */
+.gantt--compact .nd--notif::after, .gantt--compact .nd--cr::after { width: 6px; height: 6px; border-width: 1.25px; opacity: 0.55; }
+/* A deadline's date by how close it is (not once handed in). */
+.gantt--compact .nl--soon { color: var(--c-late); }
+.gantt--compact .nl--near { color: #FB923C; }
+.sw--soon { background: var(--c-late); }
+.sw--near { background: #FB923C; }
+.legend .lg-compact { display: none; }
+.view-compact .legend .lg-compact { display: inline-flex; }
 
 .today {
     position: absolute; top: 42px; bottom: 0; width: 2px; background: var(--accent);
@@ -610,6 +714,10 @@ html.unlocked #lock { display: none; }
     </section>
 
     <div class="bar-controls">
+        <div class="filters view-switch" role="group" aria-label="Chart view">
+            <button type="button" data-view="compact" aria-pressed="true">Compact</button>
+            <button type="button" data-view="detailed" aria-pressed="false">Detailed</button>
+        </div>
         <div class="filters" role="group" aria-label="Filter lanes">
             <button type="button" data-f="all" aria-pressed="true">All tracks</button>
             <button type="button" data-f="open" aria-pressed="false">Still open</button>
@@ -627,10 +735,26 @@ html.unlocked #lock { display: none; }
             <span><i class="sw sw--rev"></i>Revision due</span>
             <span><i class="sw sw--after"></i>Notification / results</span>
             <span><i class="sw sw--cr"></i>Camera-ready</span>
+            <span class="lg-compact"><i class="sw sw--soon"></i>Deadline within 2 weeks</span>
+            <span class="lg-compact"><i class="sw sw--near"></i>Deadline within a month</span>
         </div>
         <!-- A row of its own, filled by draw() when any deadline has students assigned. -->
         <div class="filters as-filters" id="asFilters" role="group" aria-label="Filter by assigned student" hidden></div>
     </div>
+
+    <!-- Every upcoming date on one line. Filled by drawTimeline(). -->
+    <section class="tl" id="tl" aria-labelledby="tlTitle">
+        <div class="tl__head">
+            <h2 id="tlTitle">Timeline</h2>
+            <span class="tl__note" id="tlNote"></span>
+            <div class="filters tl-switch" role="group" aria-label="Timeline layout">
+                <button type="button" data-tl="h" aria-pressed="true">Horizontal</button>
+                <button type="button" data-tl="v" aria-pressed="false">Vertical</button>
+            </div>
+        </div>
+        <div class="tl__h" id="tlHoriz"></div>
+        <div class="tl__v" id="tlVert" hidden></div>
+    </section>
 
     <div class="gantt">
         <div class="gantt__inner" id="gantt"></div>
@@ -661,7 +785,8 @@ html.unlocked #lock { display: none; }
 
     <div class="note">
         <p>
-            <strong>Dates checked 25 November 2026.</strong> Anything tagged
+            <strong>Dates checked 25 November 2026;</strong> IJCAI, KDD, ECML PKDD and UIST 2027 were
+            checked on their official pages on 17 December 2026. Anything tagged
             <span class="pill pill--proj">projected</span> comes from the previous cycle
             because the 2027 call is not published yet &mdash; confirm on the venue site
             before planning around it.
@@ -736,9 +861,14 @@ html.unlocked #lock { display: none; }
             46&nbsp;weeks of closing, so the chart puts the decision at the latest date. The CFI Leaders Fund
             has a round every 15&nbsp;February, 15&nbsp;June and 15&nbsp;October; the plan is June, after
             Ontario Tech&rsquo;s own internal call (estimated for 17&nbsp;February, since the 2025 call closed about four months before its CFI round).
-            Partnership Engage and the Research Excellence Chairs have not published 2027 dates, so their
-            rows repeat 2026&rsquo;s (Partnership Engage&rsquo;s March round was the 16th in 2026 only because
-            the 15th was a Sunday). Mitacs Accelerate takes applications all year, so it has no row.
+            SSHRC posted the 2027 Partnership Engage competition on 17&nbsp;December: the March round
+            closes 15&nbsp;March 2027 at 8:00&nbsp;pm Eastern. The Research Excellence Chairs have not
+            published 2027 dates, so that row repeats 2026&rsquo;s, and so does the OPC Contributions
+            Program&rsquo;s (its 2027&ndash;28 call is not out; last year&rsquo;s closed 20&nbsp;February).
+            CIRA&rsquo;s Net Good Grants open on 25&nbsp;January and close on 10&nbsp;March 2027 at
+            2:00&nbsp;pm Eastern, with outcomes in July (CIRA&rsquo;s page, checked 17&nbsp;December). Mitacs
+            Accelerate takes applications all year, so it has no row; the Globalink Research Internship
+            projects went in on 3&nbsp;June 2026, and Mitacs gives final matching results by the end of February.
         </p>
         <p>
             Ethics approvals come from the lab&rsquo;s REB folders, one row per study. Recruitment cannot
@@ -813,7 +943,7 @@ html.unlocked #lock { display: none; }
 </script>
 
 <script src="assignments.js?v=2026-11-24a"></script>
-<script src="deadlines.js?v=2026-11-30a"></script>
+<script src="deadlines.js?v=2026-12-17b"></script>
 <script>
 (function () {
     "use strict";
@@ -974,6 +1104,18 @@ html.unlocked #lock { display: none; }
                   steps: [{ d: d(2027, 6, 30), type: "cr", label: "Book chapter due, if selected (June 2027; no set day)" }] }
             ]
         },
+        {
+            // Six projects submitted 3 Jun 2026 (Mitacs confirmation emails); Mitacs
+            // gives final matching results by the end of February 2027.
+            venue: "Mitacs Globalink Research Internships 2027",
+            meta: "Mitacs · six lab projects for international undergraduate research interns · final matching results by the end of February 2027",
+            url: "https://www.mitacs.ca/our-programs/globalink-research-internship-students/",
+            lanes: [
+                { track: "Projects", sub: "six projects · submitted 3 Jun", kind: "grant", status: "submitted",
+                  dl: d(2026, 6, 3), dlLabel: "Projects submitted",
+                  notif: d(2027, 2, 28), notifLabel: "Final matching results (by the end of February; no set day)" }
+            ]
+        },
         // Grants Ali plans to apply for and has not started (status "planned"),
         // from his DeadLine calendar and his "Grants for next 3 months" list,
         // in deadline order. They show on the Grants board as planned.
@@ -1024,6 +1166,16 @@ html.unlocked #lock { display: none; }
             ]
         },
         {
+            // Draft in progress (the "idea 2 - OPC" session). The 2027-28 call is not
+            // posted; the date repeats last year's (closed 20 Feb 2026).
+            venue: "OPC Contributions Program 2027–28 — privacy research",
+            meta: "Office of the Privacy Commissioner of Canada · independent privacy research and knowledge translation · the 2027–28 call is not posted yet; last year's closed 20 Feb",
+            url: "https://www.priv.gc.ca/en/opc-actions-and-decisions/research/funding-for-privacy-research-and-knowledge-translation/",
+            lanes: [
+                { track: "Proposal", sub: "last year's date · draft in progress", kind: "grant", proj: true, dl: d(2027, 2, 20) }
+            ]
+        },
+        {
             venue: "CIHR Project Grant — Spring 2027",
             contact: WHO.ors,
             meta: "CIHR's open competition · multi-year operating grants, no fixed cap · funding from 1 Oct 2027 · best as co-applicant with a health researcher leading · Ontario Tech's internal dates are estimated from Spring 2026",
@@ -1037,13 +1189,23 @@ html.unlocked #lock { display: none; }
             ]
         },
         {
+            // CIRA's "How to apply" page, checked 17 Dec 2026.
+            venue: "CIRA Net Good Grants",
+            meta: "Canadian Internet Registration Authority · up to $100,000 · applications open 25 Jan 2027 (applicant webinar 26 Jan, 2 pm ET) · outcomes in July 2027",
+            url: "https://www.cira.ca/en/grants/how-apply/",
+            lanes: [
+                { track: "Application", sub: "2:00 pm ET · SmartSimple portal", kind: "grant", status: "planned", dl: d(2027, 3, 10),
+                  notif: d(2027, 7, 31), notifLabel: "Outcome (July; no set day)" }
+            ]
+        },
+        {
             venue: "SSHRC Partnership Engage Grant",
             contact: WHO.ors,
-            meta: "$10k–$50k for one year · needs one arm's-length partner organization and its letter · rounds every 15 Mar, Jun, Sep and Dec; the 2027 dates are not out yet · Ontario Tech lists its internal date as TBD",
+            meta: "$10k–$50k for one year · needs one arm's-length partner organization and its letter · rounds every 15 Mar, Jun, Sep and Dec · 2027 competition posted 17 Dec · Ontario Tech lists its internal date as TBD",
             url: "https://sshrc-crsh.canada.ca/en/funding/opportunities/partnership-engage-grants.aspx",
             lanes: [
                 { track: "Application", sub: "8:00 pm ET · skipping the 15 Dec round while the partner defines its problem", kind: "grant",
-                  status: "planned", proj: true, dl: d(2027, 3, 15),
+                  status: "planned", dl: d(2027, 3, 15),
                   steps: [{ d: d(2027, 3, 1), type: "internal", label: "Administrative review (Ontario Tech): application + signed RGA · estimate: 10 business days before, not posted yet" }] }
             ]
         },
@@ -1165,7 +1327,7 @@ html.unlocked #lock { display: none; }
                   abs: d(2026, 11, 30), notif: d(2027, 2, 2), notifLabel: "First-round notification", cr: d(2027, 3, 22),
                   steps: [{ d: d(2027, 2, 22), type: "revision", label: "Revision due (second round)" },
                           { d: d(2027, 3, 8), type: "notif", label: "Final notification" }] },
-                { track: "Short papers", sub: "no extensions this year", kind: "short", dl: d(2027, 2, 17),
+                { track: "Short papers", sub: "no extensions this year · Sevara's paper", kind: "short", people: ["Sevara"], dl: d(2027, 2, 17),
                   notif: d(2027, 4, 1), notifLabel: "Decision", cr: d(2027, 4, 21), crLabel: "Camera-ready (accepted)",
                   steps: [{ d: d(2027, 4, 21), type: "revision", label: "Revision due (conditionally accepted)" },
                           { d: d(2027, 4, 23), type: "notif", label: "Decision on conditional papers" },
@@ -1186,7 +1348,7 @@ html.unlocked #lock { display: none; }
                           { d: d(2027, 1, 7), type: "cr", label: "ACM e-rights form due" },
                           { d: d(2027, 1, 14), type: "cr", label: "Final source uploaded to TAPS" },
                           { d: d(2027, 3, 4), type: "cr", label: "Author registration and video presentation due" }] },
-                { track: "Posters", sub: "", kind: "short", dl: d(2027, 1, 21),
+                { track: "Posters", sub: "Farnaz's and Sadnima's posters", kind: "short", people: ["Farnaz", "Sadnima"], dl: d(2027, 1, 21),
                   notif: d(2027, 2, 18), cr: d(2027, 3, 18), crLabel: "Publication-ready" }
             ]
         },
@@ -1196,7 +1358,7 @@ html.unlocked #lock { display: none; }
             url: "https://dis.acm.org/2027/contributing/",
             conf: [d(2027, 6, 28), d(2027, 7, 2)],
             lanes: [
-                { track: "Papers and Pictorials", sub: "abstract 11 Jan", kind: "paper", dl: d(2027, 1, 18),
+                { track: "Papers and Pictorials", sub: "abstract 11 Jan · Yasaman's and Alyesha's papers", kind: "paper", people: ["Yasaman", "Alyesha"], dl: d(2027, 1, 18),
                   abs: d(2027, 1, 11), notif: d(2027, 3, 19), cr: d(2027, 4, 16) },
                 { track: "Workshops", sub: "proposals · held 26–27 Jun", kind: "short", dl: d(2027, 2, 1),
                   notif: d(2027, 2, 16), cr: d(2027, 4, 16), conf: [d(2027, 6, 26), d(2027, 6, 27)] },
@@ -1212,13 +1374,191 @@ html.unlocked #lock { display: none; }
             url: "https://mobilehci.acm.org/2027/",
             conf: [d(2027, 9, 20), d(2027, 9, 23)],
             lanes: [
-                { track: "Full papers", sub: "two review rounds", kind: "paper", dl: d(2027, 2, 17),
+                { track: "Full papers", sub: "two review rounds · Jugal's paper", kind: "paper", people: ["Jugal"], dl: d(2027, 2, 17),
                   abs: d(2027, 2, 10), notif: d(2027, 4, 15), notifLabel: "First-round notification", cr: d(2027, 7, 15),
                   steps: [{ d: d(2027, 5, 13), type: "revision", label: "Revision due (second round)" },
                           { d: d(2027, 6, 17), type: "notif", label: "Final notification" }] }
             ]
+        },
+        {
+            venue: "IJCAI 2027",
+            meta: "Kyoto, Japan · 7–13 Aug 2027 · main-track dates · 23:59 AoE",
+            url: "https://2027.ijcai.org/",
+            conf: [d(2027, 8, 7), d(2027, 8, 13)],
+            lanes: [
+                { track: "Papers", sub: "abstract 4 Jan · Farnaz's paper", kind: "paper", people: ["Farnaz"], dl: d(2027, 1, 11),
+                  abs: d(2027, 1, 4), notif: d(2027, 4, 21), notifLabel: "Notification of decisions" }
+            ]
+        },
+        {
+            venue: "KDD 2027",
+            meta: "San Jose, USA · 1–5 Aug 2027 · second cycle · 23:59 AoE · OpenReview",
+            url: "https://kdd2027.kdd.org/datasets-and-benchmarks-track-call-for-papers/",
+            conf: [d(2027, 8, 1), d(2027, 8, 5)],
+            lanes: [
+                { track: "Datasets and Benchmarks", sub: "second cycle · abstract 18 Jan · Farnaz's paper", kind: "paper", people: ["Farnaz"], dl: d(2027, 1, 25),
+                  abs: d(2027, 1, 18), notif: d(2027, 5, 3), cr: d(2027, 5, 17),
+                  steps: [{ d: d(2027, 4, 4), type: "revision", label: "Author rebuttal closes (period 22 Mar – 4 Apr)" }] }
+            ]
+        },
+        {
+            venue: "ECML PKDD 2027",
+            meta: "Eindhoven, Netherlands · 30 Aug – 3 Sep 2027 · 23:59 AoE · OpenReview opens 1 Feb",
+            url: "https://ecmlpkdd.org/2027/submissions-ads-track/",
+            conf: [d(2027, 8, 30), d(2027, 9, 3)],
+            lanes: [
+                { track: "Applied Data Science", sub: "abstract 5 Mar · Farnaz's two smartwatch papers", kind: "paper", people: ["Farnaz"], dl: d(2027, 3, 12),
+                  abs: d(2027, 3, 5), notif: d(2027, 5, 26), cr: d(2027, 6, 17) }
+            ]
+        },
+        {
+            venue: "UIST 2027",
+            meta: "Vienna, Austria · 26–29 Oct 2027 (workshops and doctoral symposium 26 Oct) · 5:00 pm Vienna time",
+            url: "https://uist.acm.org/2027/",
+            conf: [d(2027, 10, 26), d(2027, 10, 29)],
+            lanes: [
+                { track: "Papers", sub: "abstract 31 Mar · supplementary material 9 Apr", kind: "paper", dl: d(2027, 4, 7),
+                  abs: d(2027, 3, 31) }
+            ]
         }
     ];
+
+    /* ---------- timeline: every upcoming date on one line ---------- */
+    // Short names for the timeline's labels (the venue's name before " — "
+    // when it is not listed here).
+    var TL_SHORT = {
+        "NFRF-E": "NFRF-E", "Knowledge Synthesis Grant": "KSG", "CSA Explore Research Program": "CSA Explore",
+        "Sony Research Award Program 2026": "Sony", "Amazon Research Awards": "Amazon",
+        "Faculty Mobility for Partnership Building Program": "FMPBP", "Microsoft AI Economy Institute": "AIEI",
+        "Mitacs Globalink Research Internships 2027": "Globalink", "Canadian Space Agency": "Space Agency",
+        "Ontario Tech SSHRC Small Grant": "Small Grant", "SSHRC Insight Development Grant": "IDG",
+        "AMD AI & HPC Cluster": "AMD", "OPC Contributions Program 2027–28": "OPC", "CIHR Project Grant": "CIHR Project",
+        "CIRA Net Good Grants": "CIRA", "SSHRC Partnership Engage Grant": "Partnership Engage",
+        "Ontario Tech Research Excellence Chairs": "Research Chairs", "CIHR Catalyst Grant": "CIHR Catalyst",
+        "Ontario Early Researcher Award": "ERA", "CFI John R. Evans Leaders Fund": "CFI",
+        "IMWUT": "IMWUT", "IEEE BigData 2026": "BigData", "IEEE TVCG": "TVCG", "ECML PKDD 2027": "ECML PKDD"
+    };
+    function tlName(n) {
+        var g = n.group, L = n.lane, base = g.venue.split(" — ")[0];
+        if (L.kind === "ethics") { return "REB " + ((L.people || [])[0] || L.track); }
+        var name = TL_SHORT[base] || base.replace(/ 20\d\d$/, "");
+        // Several tracks with different first words (CHI papers and posters): name the track.
+        var firsts = g.lanes.map(function (x) { return x.track.split(" ")[0]; });
+        var distinct = firsts.filter(function (w, i) { return firsts.indexOf(w) === i; }).length === firsts.length;
+        return g.lanes.length > 1 && distinct ? name + " " + L.track.split(" ")[0] : name;
+    }
+    function tlMark(n, style) {
+        var L = n.lane, intDl = n.type === "dl" && L.dlInternal;
+        return '<i class="nd nd--' + n.type + (intDl ? " nd--internal" : "") + (n.type === "dl" && L.proj ? " nd--proj" : "") +
+               '" style="color:' + C[L.kind] + ";" + style + '"></i>';
+    }
+    // Hand-in dates get the urgency colour; results never do.
+    function tlUrgency(n) {
+        return n.type === "notif" || n.type === "cr" ? "" : UXIDDeadlines.urgency(n.d, TODAY);
+    }
+    var tlItems = [];
+    function drawTimeline() {
+        var shown = {};
+        [].slice.call(root.querySelectorAll(".lane")).forEach(function (el) { if (!el.hidden) { shown[el.dataset.i] = 1; } });
+        var days = Math.ceil((T1 - TODAY) / 86400000);
+        tlItems = UXIDDeadlines.upcoming(GROUPS, TODAY, days, ours).filter(function (n) { return shown[n.lane._i]; });
+        var due = tlItems.filter(function (n) { return n.type !== "notif" && n.type !== "cr"; }).length;
+        document.getElementById("tlNote").textContent = tlItems.length + " dates from today (" + due +
+            " to hand something in) · follows the filters above · click a date to find it on the chart";
+        tlBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.tl === TL)); });
+        var h = document.getElementById("tlHoriz"), v = document.getElementById("tlVert");
+        h.hidden = TL !== "h"; v.hidden = TL !== "v";
+        if (TL === "h") { drawTimelineH(h); } else { drawTimelineV(v); }
+    }
+
+    function drawTimelineH(box) {
+        box.innerHTML = "";
+        if (!tlItems.length) { box.innerHTML = '<p class="tl__empty">No dates ahead for these filters.</p>'; return; }
+        var W = Math.max(box.clientWidth || 1000, 900);
+        box.style.overflowX = W > box.clientWidth ? "auto" : "hidden";   // a scrollbar only when it is wider than the page
+        var M0 = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1), span = T1 - M0;
+        function x(d) { return (d - M0) / span * (W - 12); }   // room for the last mark
+        // Stack marks that would touch: each takes the lowest level where
+        // nothing sits within 13 px of it.
+        var levels = [], maxLevel = 0;
+        tlItems.forEach(function (n) {
+            var px = x(n.d), k = 0;
+            while ((levels[k] || []).some(function (o) { return Math.abs(o - px) < 13; })) { k++; }
+            (levels[k] = levels[k] || []).push(px);
+            n._x = px; n._k = k; maxLevel = Math.max(maxLevel, k);
+        });
+        var STEP = 13, axisY = 26 + maxLevel * STEP + 10;
+        // Deadline labels under the axis, in up to seven rows; a label that
+        // fits nowhere is left to the tooltip.
+        var rows = [[], [], [], [], [], [], []], used = 0, labels = "";
+        tlItems.forEach(function (n, i) {
+            if (n.type !== "dl") { return; }
+            var text = tlName(n) + " " + n.d.getDate(), w = text.length * 5.6 + 4;
+            var left = Math.max(0, Math.min(n._x - w / 2, W - w));
+            for (var r = 0; r < rows.length; r++) {
+                if (!rows[r].some(function (o) { return left < o[1] + 4 && left + w > o[0] - 4; })) {
+                    rows[r].push([left, left + w]); used = Math.max(used, r + 1);
+                    var top = axisY + 11 + r * 13, rise = 11 + r * 13 - 2;
+                    labels += '<span class="tl__lbl ' + tlUrgency(n) + '" style="left:' + left + "px;top:" + top +
+                              "px;--tick:" + (n._x - left) + "px;--rise:" + rise + 'px" data-k="' + i + '">' + esc(text) + "</span>";
+                    return;
+                }
+            }
+        });
+        var H = axisY + 11 + used * 13 + 8;
+        var html = "", cur = new Date(M0), k = 0;
+        while (cur < T1) {
+            var next = new Date(cur.getFullYear(), cur.getMonth() + 1, 1);
+            var l = x(cur), r2 = Math.min(x(next), W);
+            html += '<div class="tl__m' + (k % 2 ? " tl__m--alt" : "") + '" style="left:' + l + "px;width:" + (r2 - l) + 'px"><span>' +
+                    cur.toLocaleDateString("en-CA", { month: "short" }) +
+                    (cur.getMonth() === 0 || k === 0 ? "<b>" + cur.getFullYear() + "</b>" : "") + "</span></div>";
+            cur = next; k++;
+        }
+        html += '<div class="tl__today" style="left:' + x(TODAY) + 'px" title="Today"></div>';
+        html += '<div class="tl__axis" style="top:' + (axisY - 1) + 'px"></div>';
+        tlItems.forEach(function (n, i) {
+            html += tlMark(n, "left:" + n._x + "px;top:" + (axisY - n._k * STEP) + "px").replace("<i ", '<i data-k="' + i + '" ');
+        });
+        box.innerHTML = '<div class="tl__in" style="width:' + W + "px;height:" + H + 'px">' + html + labels + "</div>";
+    }
+
+    function drawTimelineV(box) {
+        if (!tlItems.length) { box.innerHTML = '<p class="tl__empty">No dates ahead for these filters.</p>'; return; }
+        var months = [], byKey = {};
+        tlItems.forEach(function (n) {
+            var key = n.d.getFullYear() * 12 + n.d.getMonth();
+            if (!byKey[key]) { byKey[key] = { d: n.d, items: [] }; months.push(byKey[key]); }
+            byKey[key].items.push(n);
+        });
+        box.innerHTML = months.map(function (m, mi) {
+            var due = m.items.filter(function (n) { return n.type !== "notif" && n.type !== "cr"; }).length;
+            return "<details" + (mi < 3 ? " open" : "") + "><summary>" +
+                m.d.toLocaleDateString("en-CA", { month: "long", year: "numeric" }) +
+                "<span>" + m.items.length + (m.items.length === 1 ? " date" : " dates") + " · " + due + " to hand in</span></summary><ol>" +
+                m.items.map(function (n) {
+                    var u = tlUrgency(n);
+                    return '<li class="tl__i"><span class="tl__ico">' + tlMark(n, "") + "</span>" +
+                        '<span class="tl__d">' + n.d.toLocaleDateString("en-CA", DAY) + "</span>" +
+                        '<span class="tl__rel ' + u + '">' + UXIDDeadlines.relDays(n.d, TODAY) + "</span>" +
+                        '<span class="tl__w">' + needsWhat(n) + "</span></li>";
+                }).join("") + "</ol></details>";
+        }).join("");
+    }
+
+    /* ---------- month lines behind the rows (compact view) ---------- */
+    function monthGrid() {
+        var out = '<div class="mgrid" aria-hidden="true">';
+        var cur = new Date(T0.getFullYear(), T0.getMonth(), 1), k = 0;
+        while (cur < T1) {
+            var next = new Date(cur.getFullYear(), cur.getMonth() + 1, 1);
+            var left = Math.max(pct(cur), 0), right = Math.min(pct(next), 100);
+            out += '<div class="mgrid__m' + (k % 2 ? " mgrid__m--alt" : "") + (cur.getMonth() % 3 === 0 ? " mgrid__m--q" : "") +
+                   '" style="left:' + left + '%;width:' + (right - left) + '%"></div>';
+            cur = next; k++;
+        }
+        return out + '</div>';
+    }
 
     /* ---------- month scale ---------- */
     function monthScale() {
@@ -1277,7 +1617,15 @@ html.unlocked #lock { display: none; }
             });
     }
 
-    function laneHTML(L, idx) {
+    // Words that add nothing beside the venue's name in the compact label.
+    var GENERIC_TRACK = { Application: 1, Proposal: 1 };
+    function compactName(L) {
+        var venue = L.kind === "ethics" ? "" : L._venue.split(" — ")[0];
+        var track = venue && GENERIC_TRACK[L.track] ? "" : L.track;
+        return (venue ? '<b class="vn">' + esc(venue) + '</b>' + (track ? " " : "") : "") + esc(track);
+    }
+
+    function laneHTML(L, idx, compact) {
         var nodes = nodesOf(L);
         var past  = UXIDDeadlines.isClosed(L, TODAY);   // an open to-do keeps it open
         var color = C[L.kind];
@@ -1304,11 +1652,12 @@ html.unlocked #lock { display: none; }
             var x = pct(n.d), gone = n.d < TODAY ? " nd--past" : "";
             var late = n.open && n.d < TODAY;   // an open to-do whose date has passed
             var intDl = n.type === "dl" && L.dlInternal;
+            var urg = n.type === "dl" && L.status !== "submitted" ? UXIDDeadlines.urgency(n.d, TODAY) : "";
             bits += '<i class="nd nd--' + n.type + (intDl ? " nd--internal" : "") + (n.type === "dl" && L.proj ? " nd--proj" : "") + gone +
                     (late ? " nd--late" : "") + '" data-n="' + k + '" style="left:' + x + '%"></i>';
             if (n.side) {
                 var edge = x < 3 ? " nl--l" : x > 97 ? " nl--r" : "";
-                bits += '<span class="nl nl--' + n.side + " nl--" + (intDl ? "internal" : n.type) + edge + (gone ? " nl--past" : "") +
+                bits += '<span class="nl nl--' + n.side + " nl--" + (intDl ? "internal" : n.type) + (n.type === "dl" ? " nl--main" : "") + (urg ? " nl--" + urg : "") + edge + (gone ? " nl--past" : "") +
                         (late ? " nl--late" : "") + '" style="left:' + x + '%">' + n.d.toLocaleDateString("en-CA", SHORT) + '</span>';
             }
         });
@@ -1321,12 +1670,20 @@ html.unlocked #lock { display: none; }
                '" data-proj="' + (L.proj ? 1 : 0) +
                '" data-as="' + esc(namesOn(L).join("|")) +
                '" style="color:' + color + '">' +
-               '<div class="lane__label"><i class="dot" style="background:' + color + '"></i>' +
-               '<span class="txt">' + esc(L.track) +
-               (L.proj ? '<span class="flag">projected</span>' : '') +
-               (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') +
-               (as.length || people ? '<span class="as-tags">' + people + asTags(L, AS_OK) + (as.length ? add : '') + '</span>' : '') +
-               '</span>' + (as.length ? '' : add) + '</div>' +
+               (compact
+                ? '<div class="lane__label" title="' + esc(L._venue + " · " + L.track + (sub ? " · " + sub : "")) + '">' +
+                  '<i class="dot" style="background:' + color + '"></i>' +
+                  '<span class="txt">' + compactName(L) +
+                  (L.proj ? '<span class="flag">projected</span>' : '') +
+                  (sub ? '<span class="sub"> · ' + esc(sub) + '</span>' : '') + '</span>' +
+                  (as.length || people ? '<span class="as-tags">' + people + asTags(L, AS_OK) + (as.length ? add : '') + '</span>' : '') +
+                  (as.length ? '' : add) + '</div>'
+                : '<div class="lane__label"><i class="dot" style="background:' + color + '"></i>' +
+                  '<span class="txt">' + esc(L.track) +
+                  (L.proj ? '<span class="flag">projected</span>' : '') +
+                  (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') +
+                  (as.length || people ? '<span class="as-tags">' + people + asTags(L, AS_OK) + (as.length ? add : '') + '</span>' : '') +
+                  '</span>' + (as.length ? '' : add) + '</div>') +
                '<div class="lane__track">' + bits + '</div></div>';
     }
 
@@ -1354,6 +1711,16 @@ html.unlocked #lock { display: none; }
     // escaped when drawn.
     var AS_PUB = null, AS_DATA = null, AS_OK = false, TABLE_ONLY = [];
     var ROW_LIST = [], ROWS = {};   // venue-guide rows, and the same by normalised venue name
+
+    // Compact (default) or detailed chart, remembered in this browser only.
+    var VIEW_KEY = "uxid-deadlines-view", VIEW = "compact";
+    try { if (localStorage.getItem(VIEW_KEY) === "detailed") { VIEW = "detailed"; } } catch (x) { /* default */ }
+    var viewBtns = [].slice.call(document.querySelectorAll('.view-switch button'));
+
+    // Timeline layout: horizontal (default) or vertical, remembered here only.
+    var TL_KEY = "uxid-deadlines-timeline", TL = "h";
+    try { if (localStorage.getItem(TL_KEY) === "v") { TL = "v"; } } catch (x) { /* default */ }
+    var tlBtns = [].slice.call(document.querySelectorAll('.tl-switch button'));
 
     var root  = document.getElementById("gantt");
     var tip   = document.getElementById("tip");
@@ -1461,12 +1828,20 @@ html.unlocked #lock { display: none; }
                 (a === "" || (a === "*" ? who.length > 0 : who.indexOf(a) >= 0));
             lane.hidden = !show;
         });
+        // Every other visible row a shade lighter, starting again under each heading.
+        var k = 0;
+        [].slice.call(root.children).forEach(function (el) {
+            if (el.classList.contains("group")) { k = 0; return; }
+            if (!el.classList.contains("lane")) { return; }
+            el.classList.toggle("lane--alt", !el.hidden && (k++ % 2 === 1));
+        });
         // Hide a venue heading when the filters leave it no lanes.
         [].slice.call(root.querySelectorAll(".group")).forEach(function (g) {
             var el = g.nextElementSibling, any = false;
             while (el && el.classList.contains("lane")) { any = any || !el.hidden; el = el.nextElementSibling; }
             g.hidden = !any;
         });
+        drawTimeline();
     }
 
     // Listeners that live for the whole visit; draw() only replaces content.
@@ -1510,6 +1885,61 @@ html.unlocked #lock { display: none; }
             tip.style.top = y + "px";
         });
         root.addEventListener("mouseleave", function () { tip.style.opacity = 0; });
+
+        /* ---------- timeline ---------- */
+        tlBtns.forEach(function (b) {
+            b.addEventListener("click", function () {
+                if (b.dataset.tl === TL) { return; }
+                TL = b.dataset.tl;
+                try { localStorage.setItem(TL_KEY, TL); } catch (x) { /* not remembered */ }
+                drawTimeline();
+            });
+        });
+        var tlBox = document.getElementById("tl");
+        tlBox.addEventListener("click", function (e) {
+            var go = e.target.closest(".needs__go");
+            if (go) { goToLane(+go.dataset.i); return; }
+            var mk = e.target.closest("#tlHoriz .nd");   // inside .tl__in
+            if (mk) { goToLane(tlItems[+mk.dataset.k].lane._i); }
+        });
+        var hbox = document.getElementById("tlHoriz");
+        hbox.addEventListener("mousemove", function (e) {
+            var mk = e.target.closest(".nd");
+            if (!mk) { tip.style.opacity = 0; return; }
+            var n = tlItems[+mk.dataset.k], L = n.lane;
+            tip.innerHTML = "<strong>" + esc(n.group.venue) + "</strong>" + esc(L.track) + (L.proj ? " · projected" : "") +
+                "<div style='margin-top:6px'><b>" + esc(n.label) + "</b><br>" + fmt(n.d) + "</div>" +
+                (namesOn(L).length ? "<div style='margin-top:6px'>" + esc(namesOn(L).join(", ")) + "</div>" : "") +
+                "<div style='margin-top:6px;color:var(--ink-dim)'>" + UXIDDeadlines.relDays(n.d, TODAY) + " · click to find it on the chart</div>";
+            tip.style.opacity = 1;
+            tip.style.left = Math.min(e.clientX + 16, window.innerWidth - 326) + "px";
+            tip.style.top = Math.min(e.clientY + 16, window.innerHeight - tip.offsetHeight - 10) + "px";
+        });
+        hbox.addEventListener("mouseleave", function () { tip.style.opacity = 0; });
+        var tlResize = null;
+        window.addEventListener("resize", function () {
+            clearTimeout(tlResize);
+            tlResize = setTimeout(function () { if (TL === "h") { drawTimelineH(hbox); } }, 150);
+        });
+
+        /* ---------- compact / detailed ---------- */
+        // The compact view opens on "Still open" (closed rows sit at the end
+        // of each block when "All tracks" is picked).
+        function setView(v, first) {
+            VIEW = v;
+            viewBtns.forEach(function (o) { o.setAttribute("aria-pressed", String(o.dataset.view === v)); });
+            if (v === "compact" && (pressed(btns) || btns[0]).dataset.f === "all") {
+                btns.forEach(function (o) { o.setAttribute("aria-pressed", String(o.dataset.f === "open")); });
+            }
+            if (!first) {
+                try { localStorage.setItem(VIEW_KEY, v); } catch (x) { /* not remembered */ }
+                draw();
+            }
+        }
+        viewBtns.forEach(function (b) {
+            b.addEventListener("click", function () { if (b.dataset.view !== VIEW) { setView(b.dataset.view, false); } });
+        });
+        setView(VIEW, true);
 
         /* ---------- filters ---------- */
         // Two rows of buttons that work together: the track filter, and (when
@@ -1833,17 +2263,31 @@ html.unlocked #lock { display: none; }
         var html = monthScale(), i = 0;
         laneData = [];
         GROUPS.forEach(function (g) {
-            html += '<div class="group"><h2>' + esc(g.venue) + '</h2><span class="meta">' + esc(g.meta) +
-                    ' · <a href="' + esc(g.url) + '" target="_blank" rel="noopener">call</a></span></div>';
             g.lanes.forEach(function (L) {
-                L._venue = g.venue; L._conf = L.conf || g.conf; L._url = g.url; L._i = i;
+                L._venue = g.venue; L._conf = L.conf || g.conf; L._url = g.url;
                 L._contact = L.contact || g.contact || "";
                 L._row = AS_OK ? UXIDAssign.rowFor(ROWS[UXIDAssign.normaliseVenue(g.venue)] || [], g.venue, L) : null;
-                html += laneHTML(L, i++);
             });
         });
+        root.parentElement.classList.toggle("gantt--compact", VIEW === "compact");
+        if (VIEW === "compact") {
+            UXIDDeadlines.compactSections(GROUPS, TODAY).forEach(function (sec) {
+                var open = sec.rows.filter(function (r) { return !r.closed; }).length;
+                html += '<div class="group group--sec"><h2>' + esc(sec.title) + '</h2><span class="meta">' +
+                        open + ' open · soonest first</span></div>';
+                sec.rows.forEach(function (r) { r.lane._i = i; html += laneHTML(r.lane, i++, true); });
+            });
+        } else {
+            GROUPS.forEach(function (g) {
+                html += '<div class="group"><h2>' + esc(g.venue) + '</h2><span class="meta">' + esc(g.meta) +
+                        ' · <a href="' + esc(g.url) + '" target="_blank" rel="noopener">call</a></span></div>';
+                g.lanes.forEach(function (L) { L._i = i; html += laneHTML(L, i++, false); });
+            });
+        }
 
         root.innerHTML = html;
+        document.body.classList.toggle("view-compact", VIEW === "compact");
+        if (VIEW === "compact") { root.insertAdjacentHTML("afterbegin", monthGrid()); }
 
         /* today line, positioned over the track column only */
         var line = document.createElement("div");

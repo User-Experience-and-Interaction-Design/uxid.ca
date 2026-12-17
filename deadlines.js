@@ -157,9 +157,43 @@
         });
     }
 
+    // The compact chart: every row in one of three blocks (grants; papers,
+    // posters and short papers; ethics), open rows first by the next date to
+    // hand something in, then closed rows by deadline.
+    var SECTIONS = [{ key: "grant", title: "Grants" }, { key: "paper", title: "Papers" }, { key: "ethics", title: "Ethics" }];
+    var SECTION_OF = { grant: "grant", paper: "paper", short: "paper", ethics: "ethics" };
+    var NEXT_TYPES = { internal: 1, loi: 1, abs: 1, dl: 1, revision: 1 };
+    function nextHandIn(L, today) {
+        var n = nodesOf(L).filter(function (x) { return NEXT_TYPES[x.type] && x.d >= today; })[0];
+        return n ? n.d : L.dl;
+    }
+    function compactSections(groups, today) {
+        var by = {};
+        SECTIONS.forEach(function (s) { by[s.key] = []; });
+        groups.forEach(function (g) {
+            g.lanes.forEach(function (L) {
+                var key = SECTION_OF[L.kind] || "paper";
+                var closed = isClosed(L, today);
+                by[key].push({ group: g, lane: L, closed: closed, at: closed ? L.dl : nextHandIn(L, today) });
+            });
+        });
+        return SECTIONS.filter(function (s) { return by[s.key].length; }).map(function (s) {
+            var rows = by[s.key].sort(function (a, b) { return (a.closed - b.closed) || (a.at - b.at); });
+            return { key: s.key, title: s.title, rows: rows };
+        });
+    }
+
+    // How close a date is, for colouring a deadline: "soon" within two weeks
+    // (today counts), "near" within 30 days, "" otherwise or once it has passed.
+    function urgency(date, today) {
+        var n = dayDiff(date, today);
+        return n < 0 ? "" : n <= 14 ? "soon" : n <= 30 ? "near" : "";
+    }
+
     var D = {
         NODE_ORDER: NODE_ORDER, nodesOf: nodesOf, lastDue: lastDue, isClosed: isClosed, addDays: addDays, relDays: relDays,
-        upcoming: upcoming, overdue: overdue, grantBoard: grantBoard, closeOut: closeOut
+        upcoming: upcoming, overdue: overdue, grantBoard: grantBoard, closeOut: closeOut,
+        compactSections: compactSections, urgency: urgency
     };
     if (typeof module === "object" && module.exports) { module.exports = D; } else { root.UXIDDeadlines = D; }
 })(typeof window !== "undefined" ? window : globalThis);
