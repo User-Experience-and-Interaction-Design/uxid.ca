@@ -35,6 +35,7 @@ jobs:
           cp styles.css _site/
           cp site.js home.js assignments.js assignments.json deadlines.js _site/
           cp -R images _site/images
+          cp -R theses _site/theses
           echo "--- published files ---"
           find _site -type f | sort
           echo "--- total size ---"
