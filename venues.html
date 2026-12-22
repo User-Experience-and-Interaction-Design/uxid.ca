@@ -688,9 +688,12 @@ td.how b { color: var(--ink); font-weight: 600; }
         edit; re-export and the page follows. <strong>One exception:</strong> on 23&nbsp;October&nbsp;2026
         every conference's next-event location was checked against its official site and 17 entries
         were corrected in the page's data file only (for example AIED&nbsp;2027 is in Adelaide, not
-        Huntington Beach). Copy those into the workbook before the next export, or it will undo them.</p>
-        <p><strong>Fit is computed, not from the workbook.</strong> Your <code>Fit_Score</code>
-        column is empty, so the page derives it: the area tags the workbook gives each venue,
+        Huntington Beach). Copy those into the workbook before the next export, or it will undo them.
+        On 22&nbsp;December&nbsp;2026, 21 tracks were added from v15 (including KDD, ECML&nbsp;PKDD,
+        CHIL, AIME and MLHC from its Data Science &amp; Health sheet), and official dates for UIST,
+        MobileHCI, IJCAI, Graphics Interface, IMWUT and AHFE were corrected, also in the data file only.</p>
+        <p><strong>Fit is computed, not from the workbook.</strong> The page derives it (v15&rsquo;s
+        <code>Fit_Score</code> column uses a different scale): the area tags the workbook gives each venue,
         weighted towards the lab's own topics (smartwatch 1.0, mobile 0.8, human-AI 0.8,
         visualization 0.6, accessibility 0.5; a &ldquo;partial&rdquo; tag counts half), plus the HCI
         relevance rating, all multiplied by a tier factor so a weak venue tagged across many
@@ -942,7 +945,8 @@ td.how b { color: var(--ink); font-weight: 600; }
                 document.getElementById("stamp").textContent =
                     j.rows.length + " tracks across " + Object.keys(venues).length +
                     " venues · exported from the workbook on " + j.generated +
-                    (j.checked ? " · locations checked " + j.checked : "");
+                    (j.checked ? " · locations checked " + j.checked : "") +
+                    (j.updated ? " · updated " + j.updated : "");
                 buildAreas();
                 buildJournals();
                 wire();

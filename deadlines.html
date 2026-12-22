@@ -1327,7 +1327,7 @@ html.unlocked #lock { display: none; }
                   abs: d(2026, 11, 30), notif: d(2027, 2, 2), notifLabel: "First-round notification", cr: d(2027, 3, 22),
                   steps: [{ d: d(2027, 2, 22), type: "revision", label: "Revision due (second round)" },
                           { d: d(2027, 3, 8), type: "notif", label: "Final notification" }] },
-                { track: "Short papers", sub: "no extensions this year · Sevara's paper", kind: "short", people: ["Sevara"], dl: d(2027, 2, 17),
+                { track: "Short papers", sub: "no extensions this year · Sevara's and Sadnima's papers", kind: "short", people: ["Sevara", "Sadnima"], dl: d(2027, 2, 17),
                   notif: d(2027, 4, 1), notifLabel: "Decision", cr: d(2027, 4, 21), crLabel: "Camera-ready (accepted)",
                   steps: [{ d: d(2027, 4, 21), type: "revision", label: "Revision due (conditionally accepted)" },
                           { d: d(2027, 4, 23), type: "notif", label: "Decision on conditional papers" },
@@ -1377,17 +1377,19 @@ html.unlocked #lock { display: none; }
                 { track: "Full papers", sub: "two review rounds · Jugal's paper", kind: "paper", people: ["Jugal"], dl: d(2027, 2, 17),
                   abs: d(2027, 2, 10), notif: d(2027, 4, 15), notifLabel: "First-round notification", cr: d(2027, 7, 15),
                   steps: [{ d: d(2027, 5, 13), type: "revision", label: "Revision due (second round)" },
-                          { d: d(2027, 6, 17), type: "notif", label: "Final notification" }] }
+                          { d: d(2027, 6, 17), type: "notif", label: "Final notification" }] },
+                { track: "Late-Breaking Work and Posters", sub: "", kind: "short", dl: d(2027, 6, 24),
+                  notif: d(2027, 7, 19), cr: d(2027, 7, 29) }
             ]
         },
         {
             venue: "IJCAI 2027",
-            meta: "Kyoto, Japan · 7–13 Aug 2027 · main-track dates · 23:59 AoE",
-            url: "https://2027.ijcai.org/",
+            meta: "Kyoto, Japan · 7–13 Aug 2027 · AI and Health special track: author information and full paper both due 11 Jan · 23:59 AoE",
+            url: "https://2027.ijcai.org/ijcai-2027-call-for-papers-ai-and-health/",
             conf: [d(2027, 8, 7), d(2027, 8, 13)],
             lanes: [
-                { track: "Papers", sub: "abstract 4 Jan · Farnaz's paper", kind: "paper", people: ["Farnaz"], dl: d(2027, 1, 11),
-                  abs: d(2027, 1, 4), notif: d(2027, 4, 21), notifLabel: "Notification of decisions" }
+                { track: "AI and Health track", sub: "go/no-go 4 Jan · Farnaz's paper", kind: "paper", people: ["Farnaz"], dl: d(2027, 1, 11),
+                  notif: d(2027, 4, 21), notifLabel: "Paper notification", cr: d(2027, 6, 1), crLabel: "Camera-ready copy" }
             ]
         },
         {
