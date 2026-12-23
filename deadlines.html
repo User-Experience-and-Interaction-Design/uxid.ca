@@ -835,7 +835,8 @@ html.unlocked #lock { display: none; }
             marks at the end of that month: NFRF-E by 31&nbsp;March 2027, both SSHRC grants and CSA Explore in
             March 2027, Sony &ldquo;around March 2027&rdquo;, and Amazon in February 2027 (its
             decision letters go out about three months after the 11&nbsp;November deadline). Microsoft&rsquo;s AI Economy Institute gives
-            February&ndash;March 2027 for award notification, so its mark is at the end of March. Destination Horizon grants are chosen by random
+            February&ndash;March 2027 for award notification, so its mark is at the end of March. OpenAI reviews Researcher Access
+            applications in March, June, September and December and names no day, so that mark is also at the end of March. Destination Horizon grants are chosen by random
             selection among eligible applications, not by peer review.
         </p>
         <p>
@@ -1102,6 +1103,19 @@ html.unlocked #lock { display: none; }
                 { track: "Proposal", sub: "6:00 pm PT · submitted 10 Dec", kind: "grant", status: "submitted", dl: d(2026, 12, 31),
                   notif: d(2027, 3, 31), notifLabel: "Award notification (February–March; no set day)",
                   steps: [{ d: d(2027, 6, 30), type: "cr", label: "Book chapter due, if selected (June 2027; no set day)" }] }
+            ]
+        },
+        {
+            // Submitted 23 Dec 2026 (the portal shows "Submitted"). Program facts
+            // from OpenAI's application form, read 23 Dec 2026.
+            // OpenAI names review months and no day, so the mark sits at the end of March.
+            venue: "OpenAI Researcher Access Program",
+            meta: "OpenAI · up to US$1,000 in API credits, valid 12 months · applications reviewed in March, June, September and December · OpenAI replies only to accepted applications · credits arrive 4–6 weeks after a decision",
+            url: "https://openai.com/form/researcher-access-program/",
+            lanes: [
+                { track: "Application", sub: "API credits · submitted 23 Dec", kind: "grant", status: "submitted",
+                  dl: d(2026, 12, 23), dlLabel: "Application submitted",
+                  notif: d(2027, 3, 31), notifLabel: "Review (December or March; no set day)" }
             ]
         },
         {
@@ -1432,6 +1446,7 @@ html.unlocked #lock { display: none; }
         "NFRF-E": "NFRF-E", "Knowledge Synthesis Grant": "KSG", "CSA Explore Research Program": "CSA Explore",
         "Sony Research Award Program 2026": "Sony", "Amazon Research Awards": "Amazon",
         "Faculty Mobility for Partnership Building Program": "FMPBP", "Microsoft AI Economy Institute": "AIEI",
+        "OpenAI Researcher Access Program": "OpenAI",
         "Mitacs Globalink Research Internships 2027": "Globalink", "Canadian Space Agency": "Space Agency",
         "Ontario Tech SSHRC Small Grant": "Small Grant", "SSHRC Insight Development Grant": "IDG",
         "AMD AI & HPC Cluster": "AMD", "OPC Contributions Program 2027–28": "OPC", "CIHR Project Grant": "CIHR Project",
