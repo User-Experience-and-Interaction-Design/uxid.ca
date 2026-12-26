@@ -2192,12 +2192,12 @@ button.btn-pub {
 .latest__item--featured .latest__glyph { aspect-ratio: 16 / 9; font-size: 4rem; }
 .latest__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .latest__item--featured .latest__media { aspect-ratio: 16 / 9; }
-/* Compact cards: the thumbnail fills the card height so the row reads as one
-   block rather than a small picture floating in a tall card. */
-.latest__item:not(.latest__item--featured) a { align-items: stretch; }
+/* Compact cards: the thumbnail keeps the 16:9 shape of the news images, so the
+   whole picture shows. A box as tall as the card cropped faces and slide text. */
+.latest__item:not(.latest__item--featured) a { padding-left: var(--space-3); }
 .latest__item:not(.latest__item--featured) .latest__media,
 .latest__item:not(.latest__item--featured) .latest__glyph {
-    flex: 0 0 120px; width: 120px; min-height: 76px;
+    flex: 0 0 42%; max-width: 208px; aspect-ratio: 16 / 9;
 }
 .latest__item:not(.latest__item--featured) .latest__glyph { font-size: 1.5rem; }
 .latest__item:not(.latest__item--featured) .latest__body { justify-content: center; padding: var(--space-1) var(--space-1) var(--space-1) 0; }
@@ -2209,12 +2209,15 @@ button.btn-pub {
 
 .latest__text {
     font-size: var(--text-sm); line-height: 1.4; font-weight: 600;
-    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;
 }
 .latest__item--featured .latest__text {
     font-family: var(--font-display); font-size: var(--text-lg);
     line-height: 1.3; font-weight: 700; -webkit-line-clamp: 4;
 }
+/* Numbered lines under the featured headline (data-points on the news item). */
+.latest__points { display: flex; flex-direction: column; gap: var(--space-1); }
+.latest__point { font-size: var(--text-sm); line-height: 1.5; color: var(--color-text); padding-left: 1.4em; text-indent: -1.4em; }
 .latest__more { font-size: var(--text-sm); font-weight: 700; color: var(--color-accent); }
 
 @media (max-width: 900px) {
@@ -2225,9 +2228,8 @@ button.btn-pub {
 }
 @media (max-width: 480px) {
     .latest__item:not(.latest__item--featured) .latest__media,
-    .latest__item:not(.latest__item--featured) .latest__glyph {
-        flex-basis: 92px; width: 92px; min-height: 68px;
-    }
+    .latest__item:not(.latest__item--featured) .latest__glyph { flex-basis: 38%; }
+    .latest__item:not(.latest__item--featured) a { padding-left: var(--space-2); }
 }
 @media (prefers-reduced-motion: reduce) {
     .latest__item a, .latest__item a:hover, .latest__item a:focus-visible { transition: none; transform: none; }

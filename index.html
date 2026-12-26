@@ -177,7 +177,7 @@
          replaced. Dropping it removes a render-blocking stylesheet and ~80 KB of JS. -->
 
     <!-- Site stylesheet. Bump ?v= to bust caches. -->
-    <link rel="stylesheet" href="styles.css?v=2026-12-20a">
+    <link rel="stylesheet" href="styles.css?v=2026-12-26c">
 
 
 <!-- Bootstrap Carousel CSS and JS (for automatic sliding) -->
@@ -482,16 +482,16 @@
                  below are the no-JS fallback - keep them correct, but the script
                  is the source of truth.
                  Note: one entry in the list (IMWUT '24, R2R swipes) is commented
-                 out, so the live count is 30, not the 31 blocks in the source. -->
+                 out, so the live count is 35, not the 36 blocks in the source. -->
             <div class="stat-tile">
                 <svg class="icon stat-icon" aria-hidden="true"><use href="#i-book-open"/></svg>
-                <div class="stat-number" id="stat-publications" data-target="30">30</div>
+                <div class="stat-number" id="stat-publications" data-target="35">35</div>
                 <div class="stat-label">Publications</div>
             </div>
             <div class="stat-tile">
                 <svg class="icon stat-icon" aria-hidden="true"><use href="#i-star"/></svg>
                 <!-- Full CHI papers only; CHI EA is deliberately not counted here. -->
-                <div class="stat-number" id="stat-chi" data-target="7">7</div>
+                <div class="stat-number" id="stat-chi" data-target="9">9</div>
                 <div class="stat-label">Papers at ACM CHI</div>
             </div>
             <div class="stat-tile">
@@ -633,6 +633,7 @@
             <div class="pub-filter-row" id="pub-filters" role="group" aria-label="Filter publications by year">
                 <span class="pub-filter-label">Year</span>
                 <button class="pub-filter-btn active" data-year="all" aria-pressed="true">All</button>
+                <button class="pub-filter-btn" data-year="2027" aria-pressed="false">2027</button>
                 <button class="pub-filter-btn" data-year="2026" aria-pressed="false">2026</button>
                 <button class="pub-filter-btn" data-year="2025" aria-pressed="false">2025</button>
                 <button class="pub-filter-btn" data-year="2024" aria-pressed="false">2024</button>
@@ -649,12 +650,44 @@
                 <label class="visually-hidden" for="pub-search">Search publications by title, author or venue</label>
                 <input type="search" id="pub-search" class="pub-search"
                        placeholder="Search title, author or venue&hellip;" autocomplete="off">
-                <span id="pub-count" class="pub-count" aria-live="polite">33 publications</span>
+                <span id="pub-count" class="pub-count" aria-live="polite">35 publications</span>
             </div>
         </div>
 
         <p id="pub-empty" class="pub-empty" hidden>No publications match these filters. <button type="button" class="pub-reset" onclick="document.getElementById('pub-search').value='';window.filterPublicationsByTheme('all');document.querySelector('.pub-filter-btn[data-year=&quot;all&quot;]').click();">Clear filters</button></p>
 
+
+<!-- 2027 Papers -->
+
+        <div class="publication-item" data-year="2027" data-theme="wearable gesture" id="pub-the-resting-wrist-as-a-two-axis-input-ch">
+            <img loading="lazy" src="images/chi2027-resting-wrist.webp" alt="" class="publication-thumbnail" style="object-fit: contain; background: #fff;" width="760" height="485">
+            <div class="publication-details">
+                <span class="publication-badge">CHI '27</span>
+                <h3 class="pub-title">The Resting Wrist as a Two-Axis Input Channel: Decoding Surface-Anchored Strokes from a Commodity Smartwatch IMU</h3>
+                <div class="publication-authors">Mohammed Nasif Zawad, Al Muqshith Mohammed Shifan, Kevin Christopher C. Chua, Heidar Davoudi, <strong>Ali Neshati</strong></div>
+                <span class="publication-venue">Proceedings of the 2027 CHI Conference on Human Factors in Computing Systems (CHI '27)<br>May 10&ndash;14, 2027, Pittsburgh, PA, USA</span>
+                <div class="publication-links">
+                    <a href="https://chi2027.acm.org/" class="btn-pub btn-pdf" target="_blank">
+                        <svg class="icon" aria-hidden="true"><use href="#i-up-right-from-square"/></svg> Conference page
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="publication-item" data-year="2027" data-theme="wearable" id="pub-its-more-than-just-awkwardness-a-multi-d">
+            <img loading="lazy" src="images/chi2027-saq-item.webp" alt="" class="publication-thumbnail" style="object-fit: contain; background: #e6e6e6;" width="760" height="485">
+            <div class="publication-details">
+                <span class="publication-badge">CHI '27</span>
+                <h3 class="pub-title">It&rsquo;s more than just Awkwardness &ndash; A Multi-Dimensional Context-Free Questionnaire to Capture the Social Acceptability of Devices and Interactions</h3>
+                <div class="publication-authors">Marion Koelle, Fouad Alallah, <strong>Ali Neshati</strong>, Khalad Hasan, Pourang Irani, Yumiko Sakamoto</div>
+                <span class="publication-venue">Proceedings of the 2027 CHI Conference on Human Factors in Computing Systems (CHI '27)<br>May 10&ndash;14, 2027, Pittsburgh, PA, USA</span>
+                <div class="publication-links">
+                    <a href="https://chi2027.acm.org/" class="btn-pub btn-pdf" target="_blank">
+                        <svg class="icon" aria-hidden="true"><use href="#i-up-right-from-square"/></svg> Conference page
+                    </a>
+                </div>
+            </div>
+        </div>
 
 <!-- 2026 Papers -->
 
@@ -1266,6 +1299,18 @@
              card links to the matching dated item in the list below. -->
         <ul class="highlights" aria-label="News highlights">
             <li class="highlight">
+                <a href="#news-chi-2027-two-papers">
+                    <img loading="lazy" src="images/chi2027-wrist-study-640.webp" alt=""
+                         srcset="images/chi2027-wrist-study-320.webp 320w, images/chi2027-wrist-study-640.webp 640w, images/chi2027-wrist-study-1280.webp 1280w"
+                         sizes="(max-width: 900px) 78vw, 285px"
+                         width="1280" height="720">
+                    <span class="highlight__body">
+                        <time class="news-date-chip" datetime="2026-12">Dec 2026</time>
+                        <span class="highlight__title">Two papers accepted at ACM CHI 2027</span>
+                    </span>
+                </a>
+            </li>
+            <li class="highlight">
                 <a href="#news-showcase-2026-best-overall">
                     <img loading="lazy" src="images/showcase2026-award-640.webp" alt=""
                          srcset="images/showcase2026-award-320.webp 320w, images/showcase2026-award-640.webp 640w, images/showcase2026-award-1280.webp 1280w"
@@ -1301,28 +1346,26 @@
                     </span>
                 </a>
             </li>
-            <li class="highlight">
-                <a href="#news-icmi-2026-coread-presented">
-                    <img loading="lazy" src="images/sakil_icmi26_napoli-640.webp" alt=""
-                         srcset="images/sakil_icmi26_napoli-320.webp 320w, images/sakil_icmi26_napoli-640.webp 640w, images/sakil_icmi26_napoli-1280.webp 1280w"
-                         sizes="(max-width: 900px) 78vw, 285px"
-                         width="1920" height="1080">
-                    <span class="highlight__body">
-                        <time class="news-date-chip" datetime="2026-10">Oct 2026</time>
-                        <span class="highlight__title">CoRead presented at ICMI 2026, Napoli</span>
-                    </span>
-                </a>
-            </li>
         </ul>
 
         <ul style="list-style: none; padding: 0;">
+
+            <li class="news-item" id="news-chi-2027-two-papers" data-summary="Two papers accepted at CHI 2027"
+                data-points="The Resting Wrist as a Two-Axis Input Channel, led by Zawad (MSc student)|It&rsquo;s more than just Awkwardness, led by Yumiko Sakamoto (UBC) and Marion Koelle" data-photo="images/chi2027-wrist-study-640.webp"
+                data-photo-srcset="images/chi2027-wrist-study-320.webp 320w, images/chi2027-wrist-study-640.webp 640w, images/chi2027-wrist-study-1280.webp 1280w">
+                <svg class="icon news-icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
+                <span class="news-text">
+                    <time class="news-date-chip" datetime="2026-12">Dec 2026</time><a class="news-permalink" href="#news-chi-2027-two-papers" aria-label="Permalink to this news item" title="Permalink">#</a><span class="news-new-badge">New</span>
+                    Two papers accepted at <strong><a class="news-x2" href="https://chi2027.acm.org/" target="_blank" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#F4D03F'">ACM CHI 2027</a></strong> in Pittsburgh, USA: our lab&rsquo;s <strong>"The Resting Wrist as a Two-Axis Input Channel"</strong>, led by <strong>Mohammed Nasif Zawad</strong>, and <strong>"It&rsquo;s more than just Awkwardness"</strong>, a collaboration with the <strong>University of British Columbia</strong>. Congratulations to Zawad, Al, Kevin and our co-authors!
+                </span>
+            </li>
 
             <li class="news-item" id="news-showcase-2026-best-overall" data-summary="Al Shifan wins Best Overall (General Stream) at the Ontario Tech Graduate Showcase 2026" data-photo="images/showcase2026-award-640.webp"
                 data-photo-srcset="images/showcase2026-award-320.webp 320w, images/showcase2026-award-640.webp 640w, images/showcase2026-award-1280.webp 1280w">
                 <svg class="icon news-icon" aria-hidden="true"><use href="#i-trophy"/></svg>
                 <span class="news-text">
-                    <time class="news-date-chip" datetime="2026-12">Dec 2026</time><a class="news-permalink" href="#news-showcase-2026-best-overall" aria-label="Permalink to this news item" title="Permalink">#</a><span class="news-new-badge">New</span>
-                    <strong>Al Muqshith Mohammed Shifan</strong> won <strong>Best Overall in the General Stream</strong> at the <strong>Ontario Tech Graduate Showcase 2026</strong> on 2 December, for the poster <strong>"Does your LLM NPC remember how the player felt?"</strong> with Kevin Chua, Cristiano Politowski and Loutfouz Zaman, a joint project with the Code &amp; Sorcery Lab and the GaMER Lab. The poster introduces <strong>AFTERSTATE</strong>, a benchmark for NPC memory: across 219 conversations, the notes an LLM NPC keeps hold on to fewer of the player&rsquo;s feelings than facts, and simply telling the memory to keep feelings brought back 7.6 points more at the same memory size (early results). Three more lab members presented their research: <strong>Mohammed Nasif Zawad</strong> with <strong>"Smartwatch Input from the Resting Wrist"</strong>, <strong>Kevin Chua</strong> with <strong>"SUBTXT: Measuring Hidden Rule Breaks in Character Dialogue"</strong>, and <strong>Farnaz Sadat Mirnezami</strong> with <strong>"Causal Health Agent: From Wearable Sensor Anomalies to Evidence-Grounded Explanations"</strong>. Congratulations, Al, and well done, everyone!
+                    <time class="news-date-chip" datetime="2026-12">Dec 2026</time><a class="news-permalink" href="#news-showcase-2026-best-overall" aria-label="Permalink to this news item" title="Permalink">#</a>
+                    <strong>Al Muqshith Mohammed Shifan</strong> won <strong>Best Overall (General Stream)</strong> at the <strong>Ontario Tech Graduate Showcase 2026</strong> for <strong>"Does your LLM NPC remember how the player felt?"</strong>. Mohammed Nasif Zawad, Kevin Chua and Farnaz Sadat Mirnezami also presented. Congratulations, everyone!
                     <span class="news-gallery">
                         <a href="images/showcase2026-award-1280.webp" target="_blank" rel="noopener"><img loading="lazy" src="images/showcase2026-award-320.webp" alt="Al Shifan holding the Best Overall certificate beside the AFTERSTATE poster" width="320" height="180"></a>
                         <a href="images/showcase2026-group-1280.webp" target="_blank" rel="noopener"><img loading="lazy" src="images/showcase2026-group-320.webp" alt="Zawad, Kevin, Al, Farnaz and another student at the Graduate Showcase" width="320" height="240"></a>
@@ -1339,7 +1382,7 @@
                 <svg class="icon news-icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
                 <span class="news-text">
                     <time class="news-date-chip" datetime="2026-11">Nov 2026</time><a class="news-permalink" href="#news-cser-2026-two-posters" aria-label="Permalink to this news item" title="Permalink">#</a>
-                    Two posters have been accepted at the <strong>Consortium for Software Engineering Research (CSER 2026)</strong>, both with our student <strong>Kevin Chua</strong> and Al Shifan, in collaboration with the Code &amp; Sorcery Lab and the GaMER Lab. <strong>"Trait Activation Steering: Keeping Small-Model NPCs in Character"</strong>, led by Kevin, steers a small language model&rsquo;s hidden state while it runs, so an NPC stays in character through a 20-turn attack without fine-tuning. <strong>"Evolved Neural Agents as Tireless Playtesters"</strong>, led by Al, uses frozen evolved agents as regression tests for game levels; across 130 small edits to 28 levels in 4 games they caught 70 of the 76 edits that changed play, with no false alarms on 54 unchanged controls. Congratulations, Kevin and Al!
+                    Two posters accepted at <strong>CSER 2026</strong>, with the Code &amp; Sorcery Lab and the GaMER Lab: <strong>"Trait Activation Steering: Keeping Small-Model NPCs in Character"</strong> and <strong>"Evolved Neural Agents as Tireless Playtesters"</strong>. Congratulations to Kevin Chua and Al Muqshith Mohammed Shifan!
                 </span>
             </li>
 
@@ -1348,7 +1391,7 @@
                 <svg class="icon news-icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
                 <span class="news-text">
                     <time class="news-date-chip" datetime="2026-10">Oct 2026</time><a class="news-permalink" href="#news-bigdata-2026-causal-health-agent" aria-label="Permalink to this news item" title="Permalink">#</a>
-                    <strong>Farnaz</strong>'s paper <strong>"Causal Health Agent: From Wearable Sensor Anomalies to Evidence-Grounded Explanations"</strong>, with Heidar Davoudi, has been accepted at the <strong><a class="news-x2" href="https://bigdataieee.org/BigData2026/calls/special-healthcare" target="_blank" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#F4D03F'">9th Special Session on Healthcare Data</a></strong> of the 2026 IEEE International Conference on Big Data (IEEE BigData 2026) in Phoenix, Arizona, 14&ndash;17 December 2026. Congratulations, Farnaz!
+                    <strong>Farnaz</strong>'s paper <strong>"Causal Health Agent: From Wearable Sensor Anomalies to Evidence-Grounded Explanations"</strong>, with Heidar Davoudi, has been accepted at the <strong><a class="news-x2" href="https://bigdataieee.org/BigData2026/calls/special-healthcare" target="_blank" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#F4D03F'">9th Special Session on Healthcare Data</a></strong> of IEEE BigData 2026 in Phoenix, Arizona. Congratulations, Farnaz!
                 </span>
             </li>
 
@@ -2066,7 +2109,7 @@
 
 <!-- Subtle scroll-reveal animation (respects prefers-reduced-motion) -->
 <script defer src="site.js?v=2026-10-21a"></script>
-<script defer src="home.js?v=2026-10-21a"></script>
+<script defer src="home.js?v=2026-12-26c"></script>
 
 <!-- =====================================================================
      Cloudflare Web Analytics. Cookieless and privacy-preserving: no

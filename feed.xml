@@ -11,6 +11,14 @@
          Keep <guid> identical to the news item's permalink. -->
 
     <item>
+      <title>Two papers accepted at ACM CHI 2027</title>
+      <link>https://uxid.ca/#news-chi-2027-two-papers</link>
+      <guid isPermaLink="true">https://uxid.ca/#news-chi-2027-two-papers</guid>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 -0500</pubDate>
+      <description>Two papers accepted at ACM CHI 2027 in Pittsburgh, USA: our lab's The Resting Wrist as a Two-Axis Input Channel: Decoding Surface-Anchored Strokes from a Commodity Smartwatch IMU, led by Mohammed Nasif Zawad, and It's more than just Awkwardness - A Multi-Dimensional Context-Free Questionnaire to Capture the Social Acceptability of Devices and Interactions, a collaboration with the University of British Columbia.</description>
+    </item>
+
+    <item>
       <title>Best Overall at the Ontario Tech Graduate Showcase 2026</title>
       <link>https://uxid.ca/#news-showcase-2026-best-overall</link>
       <guid isPermaLink="true">https://uxid.ca/#news-showcase-2026-best-overall</guid>

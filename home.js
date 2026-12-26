@@ -325,6 +325,7 @@ document.addEventListener("DOMContentLoaded", function() {
 // Collapsible Publication Abstracts
 (function() {
     var abstracts = {
+        'Resting Wrist': 'Smartwatches provide limited support for continuous two-dimensional input without occupying the non-watch hand. We investigate whether surface-anchored finger strokes made by the watch-wearing hand can provide such a channel using only a commodity smartwatch IMU. With the palm resting on a surface, finger motion induces wrist rotations that encode bearing and displacement. Across 16 participants and over 4,000 strokes segmented by a reference tablet, median bearing error is 18.6° and median endpoint error is 19 mm when training includes the wearer\'s other sessions. For an unseen participant, these errors are 24.2° and 21.5 mm. Online personalization with the correct label after every stroke raises eight-way accuracy for an unseen participant from 54% to 74%. Participants adopt stable spatial frames that differ across individuals. Stroke detection and a null class were not evaluated. These findings characterize the resting wrist as a directional input channel with a coarse magnitude.',
         'HamRaz': 'We present HamRaz, a culturally adapted Persian-language dataset for AI-assisted mental health support, grounded in Person-Centered Therapy (PCT). To reflect real-world therapeutic challenges, we combine script-based dialogue with adaptive large language models (LLM) role-playing, capturing the ambiguity and emotional nuance of Persian-speaking clients. We introduce HamRazEval, a dual-framework for assessing conversational and therapeutic quality using General Metrics and specialized psychological relationship measures. Human evaluations show HamRaz outperforms existing baselines in empathy, coherence, and realism. This resource contributes to the Digital Humanities by bridging language, culture, and mental health in underrepresented communities.',
         'SwipeSense': 'We explore the feasibility of using built-in IMU sensors on smartphones for detecting back-of-device swipe interactions. By leveraging accelerometer and gyroscope data, our system classifies directional swipe gestures performed on the rear surface of the device without requiring additional hardware. We evaluate recognition accuracy across multiple gesture types and device form factors, demonstrating that SwipeSense can reliably detect back-of-device swipes, opening new possibilities for eyes-free and one-handed mobile interaction.',
         'PaperPal': 'Collaborative learning with research papers is crucial for academic growth, yet the applications available today rarely provide the engaging and effective experience needed for collaborative learning. We propose a solution that simplifies working with academic papers while making the experience interactive and helpful. This paper introduces a platform designed to transform how groups collaborate on research papers, making the process more dynamic, intuitive, and productive. The system integrates real-time collaborative annotation, AI-generated tools, layered explanations, adaptive quizzes, and structured discussion workflows, all powered by large language models (LLMs). It tracks engagement and highlights key focus areas based on collective user behaviour. Our early implementation demonstrates the potential of generative AI to meaningfully enhance academic group learning by making it more inclusive, intelligent, and participatory. Through this work, we aim to explore how large language models and AI integration can transform collaborative academic tools, fostering deeper collaboration and understanding.',
@@ -713,7 +714,8 @@ document.addEventListener("DOMContentLoaded", function() {
 /* ---------- Latest from the lab (under the hero) ----------
    Built from the first four items of the News list so it never goes stale.
    The newest becomes the featured card, the rest are compact cards beside it.
-   A news <li> may carry data-summary (short line) and data-photo (thumbnail);
+   A news <li> may carry data-summary (short line), data-points (numbered lines
+   under the headline, split on "|", featured card only) and data-photo (thumbnail);
    otherwise the item text is truncated and a matching Highlights photo used. */
 (function () {
     var strip = document.getElementById('latest-strip');
@@ -773,13 +775,13 @@ document.addEventListener("DOMContentLoaded", function() {
             if (photoSrcset) {
                 img.srcset = photoSrcset;
                 // Featured card renders at 640x360, the three small ones at
-                // 160x108. Without this the browser assumes 100vw and picks the
+                // up to 208x117. Without this the browser assumes 100vw and picks the
                 // largest candidate for a thumbnail.
-                img.sizes = featured ? '(max-width: 768px) 92vw, 640px' : '160px';
+                img.sizes = featured ? '(max-width: 768px) 92vw, 640px' : '208px';
             }
             img.alt = '';
-            img.width = featured ? 640 : 160;
-            img.height = featured ? 360 : 108;
+            img.width = featured ? 640 : 208;
+            img.height = featured ? 360 : 117;
             // The featured image is close to the top of the page; the small
             // ones are far enough down the viewport to defer.
             img.loading = featured ? 'eager' : 'lazy';
@@ -826,6 +828,18 @@ document.addEventListener("DOMContentLoaded", function() {
         txt.className = 'latest__text';
         txt.textContent = summary;
         body.appendChild(txt);
+        var points = li.getAttribute('data-points');
+        if (featured && points) {
+            var list = document.createElement('span');
+            list.className = 'latest__points';
+            points.split('|').forEach(function (point, n) {
+                var row = document.createElement('span');
+                row.className = 'latest__point';
+                row.textContent = (n + 1) + '. ' + point.trim();
+                list.appendChild(row);
+            });
+            body.appendChild(list);
+        }
         if (featured) {
             var more = document.createElement('span');
             more.className = 'latest__more';
