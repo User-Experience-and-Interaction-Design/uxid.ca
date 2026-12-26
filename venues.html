@@ -241,6 +241,16 @@ td.ev b.r-ca, .r-ca { color: #FFFFFF; background: #DC2626; }
 td.ev b.r-eu, .r-eu { color: #052E16; background: #4ADE80; }
 td.ev b.r-as, .r-as { color: #4A0D33; background: #F9A8D4; }
 td.ev b.r-oc, .r-oc { color: #1F2937; background: #FACC15; }
+/* Publisher label: ACM green, IEEE red, everyone else blue (same fills as the
+   region colours above, so the contrast holds). A long name truncates here and
+   is written out in the tooltip and the expanded row. */
+.pb { display: inline-block; max-width: 100%; vertical-align: middle; overflow: hidden; text-overflow: ellipsis;
+    white-space: nowrap; font-size: .7rem; font-weight: 700; line-height: 1.5; padding: 0 5px; border-radius: 4px; }
+.pb + .pb { margin-left: 3px; }
+td.pubc { padding-right: 4px; }
+.pb-acm  { color: #052E16; background: #4ADE80; }
+.pb-ieee { color: #FFFFFF; background: #DC2626; }
+.pb-oth  { color: #FFFFFF; background: #2563EB; }
 .reglegend { display: inline-flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
 td.ev span { color: var(--ink-dim); }
 .core { font-family: ui-monospace, Menlo, monospace; font-weight: 700; }
@@ -573,6 +583,9 @@ td.how b { color: var(--ink); font-weight: 600; }
                 <span><i style="background:var(--c-post)"></i>Poster</span>
                 <span><i style="background:var(--c-lbw)"></i>Late-breaking work</span>
                 <span><i style="background:transparent;border:1px solid var(--line-strong)"></i>Everything else</span>
+                <span class="reglegend">Publisher:
+                    <span><i class="pb-acm"></i>ACM</span><span><i class="pb-ieee"></i>IEEE</span>
+                    <span><i class="pb-oth"></i>Other</span></span>
                 <span class="reglegend">Next event:
                     <span><i class="r-us"></i>US</span><span><i class="r-ca"></i>Canada</span>
                     <span><i class="r-eu"></i>Europe</span><span><i class="r-as"></i>Asia</span>
@@ -587,15 +600,17 @@ td.how b { color: var(--ink); font-weight: 600; }
         <div class="tablewrap">
             <table id="t-main">
                 <colgroup>
-                    <col style="width:8%"><col style="width:10%"><col style="width:5.5%">
-                    <col style="width:12%"><col style="width:5.5%"><col style="width:6.5%">
-                    <col style="width:6.5%"><col style="width:4%"><col style="width:6%">
-                    <col style="width:5%"><col style="width:4.5%"><col style="width:6%">
-                    <col style="width:6.5%"><col style="width:5%"><col style="width:9%">
+                    <col style="width:8%"><col style="width:6%"><col style="width:9.5%">
+                    <col style="width:5.5%"><col style="width:9.5%"><col style="width:5.5%">
+                    <col style="width:6%"><col style="width:6.5%"><col style="width:3.5%">
+                    <col style="width:6%"><col style="width:4.5%"><col style="width:4.5%">
+                    <col style="width:5.5%"><col style="width:6.5%"><col style="width:4.5%">
+                    <col style="width:8.5%">
                 </colgroup>
                 <thead>
                     <tr>
                         <th scope="col">Venue</th>
+                        <th scope="col">Publisher</th>
                         <th scope="col">Track</th>
                         <th scope="col">Deadline</th>
                         <th scope="col">Assigned</th>
@@ -708,7 +723,8 @@ td.how b { color: var(--ink); font-weight: 600; }
         a gold <span class="core"><span class="astar">A*</span></span> is a CORE A* conference. The next-event location is coloured by continent (see the legend above
         the table), and the <em>Continent</em> filter uses the same locations. Locations still marked
         TBA are left uncoloured and count as &ldquo;not announced yet&rdquo;, even when the workbook
-        guesses a region.</p>
+        guesses a region. The <em>Publisher</em> column is green for ACM, red for IEEE and blue for
+        everyone else; conference publishers are listed in this page, not in the workbook.</p>
         <p><strong>On the passcode:</strong> it is checked in the browser against a hash, so the
         passcode itself is not in the page source, but the data file sits at a plain URL beside the
         page. It keeps this out of casual sight and out of search results; it is not real access
@@ -884,6 +900,65 @@ td.how b { color: var(--ink); font-weight: 600; }
     var KEY_VENUES = { "CHI": 1, "MobileHCI": 1, "DIS": 1, "IUI": 1, "CHI PLAY": 1,
                        "UIST": 1, "EuroVis": 1, "UBICOMP/IMWUT": 1, "IEEE VIS": 1,
                        "IEEE VR": 1, "VRST": 1 };
+    // Who publishes each conference's papers, checked in December 2026 (mostly on
+    // Crossref). Kept here and not in venues-data.json, so a fresh export from
+    // the workbook does not wipe it. Journals bring their own r.pub. Venues that
+    // ACM and IEEE sponsor together and publish in turns are listed as both.
+    var PUBLISHERS = {
+        "ACM": "ACM ICTD|ACM IH|ACM MM|ACM SCF|AHs|ASSETS|AVI|AfriCHI|AutoUI|C&C|C&T|CAIS|CHI|CHI PLAY|" +
+            "CHIGreece|CHIIR|CHIWORK|CHItaly|CI|COMPASS|CSCW|CUI|DIS|ECCE|EICS|ETRA|EduCHI|FAccT|" +
+            "FDG|GROUP|Graphics Interface|HAI|HCOMP|HotMobile|Hypertext|ICER|ICHEC (Chinese CHI)|" +
+            "ICMI|IDC|IHC|IHM|IMX|ISS|ISWC|ITiCSE|IUI|IVA|IndiaHCI|Interacción|KDD|L@S|LAK|MUM|" +
+            "MobiCom|MobiSys|MobileHCI|MuC|NordiCHI|OZCHI|PDC|PETRA|PerDis|RecSys|SAP|SIGCSE TS|" +
+            "SIGGRAPH|SIGGRAPH Asia|SIGIR|SUI|SenSys|TEI|UBICOMP/IMWUT|UIST|UMAP|VINCI|VRST|W4A|WWW|" +
+            "WebSci",
+        "IEEE": "ACII|EuroUSEC|Haptics Symposium|IEEE AIxVR|IEEE BSN|IEEE BigData|IEEE CoG|IEEE FG|" +
+            "IEEE ICHI|IEEE ICHMS|IEEE PacificVis|IEEE VIS|IEEE VR|ISMAR|PerCom|RO-MAN|VL/HCC|WHC",
+        "ACM / IEEE": "CHASE|HRI|JCDL",
+        "Springer": "AAATE|AIED|AIME|CHIRA|EC-TEL|ECIR|ECML PKDD|EuroHaptics|EuroXR|HCII|ICCHP|ICEC|ICSR|" +
+            "INTERACT|IS-EUD|ITS|MobiQuitous|PERSUASIVE|PervasiveHealth|SocInfo",
+        "Springer / EUSSET": "ECSCW",
+        "Wiley / Eurographics": "EuroVis|Eurographics",
+        "AAAI": "AAAI|AIES|ICWSM",
+        "ACL": "ACL|EMNLP|NAACL|SIGDIAL",
+        "PMLR": "CHIL|ICML|MLHC",
+        "AHFE": "AHFE|IHIET-Nordic",
+        "AMIA": "AMIA",
+        "BCS": "BCS HCI",
+        "COLM": "COLM",
+        "CSUN": "CSUN AT",
+        "Cognitive Science Society": "CogSci",
+        "Association for Computational Creativity": "ICCC",
+        "DRS": "DRS",
+        "DiGRA": "DiGRA",
+        "IARIA": "ACHI",
+        "IASDR": "IASDR",
+        "ICLR": "ICLR",
+        "IEDMS": "EDM",
+        "IFAAMAS": "AAMAS",
+        "IJCAI": "IJCAI",
+        "IOS Press": "HHAI",
+        "ISCA": "Interspeech",
+        "ISLS": "ISLS",
+        "NIME": "NIME",
+        "NeurIPS": "NeurIPS",
+        "PoPETs": "PETS",
+        "SAGE": "HFES",
+        "USENIX": "SOUPS"
+    };
+    var PUB_OF = {};
+    Object.keys(PUBLISHERS).forEach(function (p) {
+        PUBLISHERS[p].split("|").forEach(function (n) { PUB_OF[n] = p; });
+    });
+    function publisher(r) { return r.pub || PUB_OF[r.n] || ""; }
+    // ACM green, IEEE red, everyone else blue; "ACM / IEEE" gets one label each.
+    function pubTags(p) {
+        if (!p) { return "—"; }
+        return (p === "ACM / IEEE" ? ["ACM", "IEEE"] : [p]).map(function (x) {
+            var c = x === "ACM" ? "pb-acm" : (x === "IEEE" ? "pb-ieee" : "pb-oth");
+            return '<span class="pb ' + c + '">' + esc(x) + "</span>";
+        }).join("");
+    }
     var RELP = { "Core": ["rel-core", "Core"], "High": ["rel-high", "High"],
                  "Adjacent": ["rel-adj", "Adjacent"], "Indirect": ["rel-ind", "Indirect"] };
     var ATTI = {
@@ -1272,6 +1347,7 @@ td.how b { color: var(--ink); font-weight: 600; }
                     (KEY_VENUES[r.n] ? ' class="key" title="' + esc(r.n) + ' · one of the lab\'s main venues"' : "") + ">" +
                     esc(r.n) + (KEY_VENUES[r.n] ? '<span class="visually-hidden"> (main venue)</span>' : "") +
                     "</b></td>" +
+                '<td class="pubc" title="' + esc(publisher(r)) + '">' + pubTags(publisher(r)) + "</td>" +
                 '<td class="trk" title="' + esc(r.tr) + '">' +
                     (cs ? '<span class="cp ' + cs[1] + '">' + cs[2] + "</span>" : "") + esc(r.tr) + "</td>" +
                 '<td class="d">' + dl + "</td>" +
@@ -1312,8 +1388,9 @@ td.how b { color: var(--ink); font-weight: 600; }
                     r.part.map(function (a) { return pill("areachip part", a); }).join("");
         var d = document.createElement("tr");
         d.className = "det";
-        d.innerHTML = '<td colspan="15"><dl class="det-grid">' +
+        d.innerHTML = '<td colspan="16"><dl class="det-grid">' +
             "<div><dt>Full name</dt><dd>" + esc(r.fn || "—") + "</dd></div>" +
+            "<div><dt>Publisher</dt><dd>" + esc(publisher(r) || "—") + "</dd></div>" +
             "<div><dt>Assigned</dt><dd>" + (UXIDAssign.itemsFor(AS.data, UXIDAssign.rowKey(r)).map(function (it) {
                 return UXIDAssign.tagHTML(AS.data, it, { removable: AS.ok });
             }).join(" ") || "—") + "</dd></div>" +
@@ -1367,7 +1444,7 @@ td.how b { color: var(--ink); font-weight: 600; }
             return '<tr class="jrow" data-j="' + i + '" tabindex="0" aria-expanded="false">' +
                 '<td class="jn" title="' + esc(r.fn) + '"><span class="chev"></span><b>' +
                     esc(r.n) + "</b> <small>" + esc(r.fn) + "</small></td>" +
-                '<td class="pubc" title="' + esc(r.pub || "") + '">' + esc(r.pub || "—") + "</td>" +
+                '<td class="pubc" title="' + esc(publisher(r)) + '">' + pubTags(publisher(r)) + "</td>" +
                 "<td>" + tierPill(r.tier) + "</td>" +
                 '<td class="metric" title="' + esc(r.if_ || "") + '">' + esc(shortIF(r.if_)) + "</td>" +
                 '<td class="metric">' + esc(r.cs || "—") + "</td>" +

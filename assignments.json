@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-03",
+  "updated": "2026-12-26",
   "students": [
     {
       "name": "Zawad",
@@ -28,6 +28,22 @@
     {
       "name": "Jugal",
       "color": 6
+    },
+    {
+      "name": "Rabbi",
+      "color": "#9bf495"
+    },
+    {
+      "name": "Rafee",
+      "color": "#ee9bca"
+    },
+    {
+      "name": "Mofiz",
+      "color": "#97aff6"
+    },
+    {
+      "name": "Nick",
+      "color": "#f3ed98"
     },
     {
       "name": "Sakil",
